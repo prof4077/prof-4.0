@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulations – STMG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,800;1,600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, scolaire, encourageant — une vraie copie de contrôle.
+   IDEA: la copie d'examen que le professeur corrige au stylo rouge.
+   PICTURE: le sujet (tableaux + documents), puis les annotations rouges qui apparaissent à la correction.
+   COLOUR and TYPE: encre bleu nuit dominante, stylo rouge en accent, une teinte par matière ; Fira Sans + Caveat pour le correcteur.
+   LAYOUT: bandeau plein écran, une colonne de copie, barre de note collante ; accueil = matière, niveau, puis chapitres. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2fb,#0b1224);--paper:light-dark(#ffffff,#121c35);--ink:light-dark(#14213d,#e7ecf7);
+--soft:light-dark(#5b6785,#9aa8c7);--line:light-dark(#dbe4f5,#24314f);--blue:light-dark(#1f3c88,#8fb0ff);
+--band:#1f3c88;--red:light-dark(#d1203a,#ff6b7f);--redbg:light-dark(#fdecef,#3a1520);--ok:light-dark(#127a52,#5fd6a4);--okbg:light-dark(#e6f6ef,#0f2e22);
+--chip:light-dark(#e8eefc,#1b2a50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-m=droit]{--band:#6b2d5c}body[data-m=msgn]{--band:#0f6e6e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:clamp(22px,4vw,44px) max(5vw,16px) clamp(56px,7vw,84px);transition:background .3s}
+.hwrap{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between}
+header small{display:block;opacity:.85;font-size:15px;margin-bottom:6px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:0;text-wrap:balance;font-weight:800}
+button{font:inherit;cursor:pointer;border-radius:12px;min-height:44px;padding:10px 18px;border:2px solid transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.light{background:#fff;color:var(--band);font-weight:700}
+.back{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+main{max-width:960px;margin:-44px auto 0;padding:0 max(3vw,12px) 120px}
+.sheet{background:var(--paper);border-radius:18px;box-shadow:0 10px 30px rgba(20,33,61,.12);padding:clamp(18px,4vw,40px);margin-bottom:22px}
+.tag{display:inline-block;font-weight:600;font-size:14px;color:var(--blue);background:var(--chip);border-radius:8px;padding:2px 10px}
+h2{font-size:26px;line-height:1.15;margin:10px 0 12px;text-wrap:balance}
+h3{font-size:19px;margin:24px 0 10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{background:var(--chip);color:var(--blue);font-weight:700}.tab[aria-pressed=true]{background:var(--band);color:#fff}
+.th{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:14px}
+.th .n{font-family:Caveat,cursive;font-size:28px;line-height:1;color:var(--red)}
+.th b{display:block;font-size:18px;line-height:1.25;margin:2px 0 10px}
+.chaps{display:grid;gap:6px}
+.chap{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;background:var(--chip);color:var(--ink);font-weight:500;padding:10px 14px}
+.chap:hover{outline:2px solid var(--band)}.chap span{color:var(--soft);font-size:14px;white-space:nowrap}
+.chap.all{background:transparent;border-color:var(--line);font-weight:700;color:var(--blue)}
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--paper)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+td{white-space:nowrap}td:first-child{white-space:normal}
+thead th{background:light-dark(#f2f5fc,#18244a);font-weight:600}
+.scroll{overflow-x:auto}
+.src{font-size:13px;color:var(--soft);margin-top:6px}
+blockquote{margin:0;padding:14px 18px;border-left:4px solid var(--band);background:light-dark(#f6f8fd,#152043);border-radius:0 12px 12px 0}
+.q{border-top:1px dashed var(--line);padding:22px 0 6px}
+.q:first-of-type{border-top:0}
+.qh{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.qh b{font-size:18px}.pts{color:var(--soft);font-size:14px;white-space:nowrap}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--paper)}
+.opt input{width:20px;height:20px;flex:none;accent-color:var(--blue)}
+.opt.good{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--red);background:var(--redbg)}
+.cls{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+select,input[type=text],textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;width:100%}
+select.good,input.good{border-color:var(--ok)}select.bad,input.bad{border-color:var(--red)}
+.num{display:flex;gap:10px;align-items:center;margin-top:10px;max-width:300px}.num span{white-space:nowrap;color:var(--soft)}
+textarea{min-height:150px;resize:vertical;line-height:1.6}
+.hint{font-size:14px;color:var(--soft);margin:6px 0}
+.pen{font-family:Caveat,cursive;color:var(--red);font-size:25px;line-height:1.2;margin-top:10px}.pen.ok{color:var(--ok)}
+.expl{margin-top:4px;font-size:16px;background:var(--redbg);border-left:3px solid var(--red);padding:8px 12px;border-radius:0 10px 10px 0}
+.expl.ok{border-color:var(--ok);background:var(--okbg)}.expl ul{margin:0;padding-left:18px}
+.corr{margin-top:14px;border:2px solid var(--red);border-radius:14px;padding:14px 16px}
+.corr h4{margin:0 0 6px;font-size:16px;color:var(--red)}
+.crit label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}.crit input{width:20px;height:20px;margin-top:3px;flex:none}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.kw span{font-size:14px;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.kw .y{background:var(--okbg);color:var(--ok)}.kw .n{background:var(--redbg);color:var(--red)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:10px max(4vw,12px);z-index:5}
+.bwrap{max-width:960px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.check{background:var(--red);color:#fff;font-weight:700}
+.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.score{font-family:Caveat,cursive;color:var(--red);font-size:34px;line-height:1}
+.hidden{display:none!important}
+.empty{color:var(--soft);font-style:italic}
+footer{text-align:right;font-weight:700;font-style:italic;font-size:14px;color:var(--soft);max-width:960px;margin:0 auto;padding:0 max(3vw,12px) 24px}
+@media(max-width:600px){.cls{grid-template-columns:1fr}table{font-size:14px}h2{font-size:22px}}
+@media(prefers-reduced-motion:no-preference){.pen,.expl,.corr{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body data-m="eco">
+<header><div class="hwrap">
+  <div><small id="kicker">Prof 4.0 · STMG</small><h1 id="title">Simulations d'études de cas</h1></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="back hidden" id="homeBtn">Tous les chapitres</button>
+    <button class="light hidden" id="newBtn">Nouvelle situation</button>
+  </div>
+</div></header>
+
+<main>
+  <section id="home">
+    <div class="sheet">
+      <p style="margin-top:0">Choisissez une matière, un niveau puis un chapitre : une situation est tirée au hasard. Répondez comme en contrôle, puis faites corriger votre copie. Chaque situation change de contexte mais pas les notions : c'est en variant les cas qu'on apprend à les reconnaître.</p>
+      <div class="tabs" id="mTabs" role="group" aria-label="Matière"></div>
+      <div class="tabs" id="lTabs" role="group" aria-label="Niveau"></div>
+      <div id="list"></div>
+    </div>
+  </section>
+  <section id="sim" class="hidden">
+    <div class="sheet" id="sujet"></div>
+    <div class="sheet" id="questions"></div>
+  </section>
+</main>
+<footer>Prof 4.0 · situations fictives créées pour l'entraînement</footer>
+
+<div class="bar hidden" id="bar"><div class="bwrap">
+  <div><span class="score" id="score"></span> <span id="scoreTxt" style="color:var(--soft);font-size:15px"></span></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="ghost hidden" id="againBtn">Nouvelle situation</button>
+    <button class="check" id="checkBtn">Corriger ma copie</button>
+  </div>
+</div></div>
+
+<script>window.SIM={matieres:[["eco","Économie"],["droit","Droit"],["msgn","Management"]],themes:[],situations:[]};</script>
+<script src="data/theme1.js"></script>
+<script src="data/theme2.js"></script>
+<script src="data/theme3.js"></script>
+<script src="data/theme4.js"></script>
+<script src="data/theme5.js"></script>
+<script src="data/theme6.js"></script>
+<script src="data/theme7.js"></script>
+<script src="data/theme8.js"></script>
+<script src="data/theme9.js"></script>
+<script src="data/ecoP_12.js"></script>
+<script src="data/ecoP_345.js"></script>
+<script src="data/ecoT_6.js"></script>
+<script src="data/ecoT_7.js"></script>
+<script src="data/ecoT_89.js"></script>
+<script src="data/droit1.js"></script>
+<script src="data/droit2.js"></script>
+<script src="data/droitT_56.js"></script>
+<script src="data/droitT_78.js"></script>
+<script src="data/droitP_12.js"></script>
+<script src="data/droitP_34.js"></script>
+<script src="data/msgn1.js"></script>
+<script src="data/sdgnP_1.js"></script>
+<script src="data/sdgnP_2.js"></script>
+<script src="data/sdgnP_3.js"></script>
+<script src="data/sdgnP_4.js"></script>
+<script src="data/sdgnP_5.js"></script>
+<script src="data/sdgnP_6.js"></script>
+<script src="data/mgtP_1.js"></script>
+<script src="data/mgtP_23.js"></script>
+<script src="data/msgn2.js"></script>
+<script src="data/msgnT_1.js"></script>
+<script src="data/msgnT_2.js"></script>
+<script src="data/msgnT_3.js"></script>
+<script src="data/msgnT_4.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+SIM.themes.forEach(t=>{t.m=t.m||"eco"});SIM.situations.forEach(s=>{s.m=s.m||"eco"});
+const T=SIM.themes,SS=SIM.situations;
+const norm=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[’`]/g,"'");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const parseNum=v=>{v=String(v).replace(/\s|%|€/g,"").replace(",",".").replace("−","-");return v===""||isNaN(+v)?null:+v};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LV=[["1","Première"],["T","Terminale"]];
+let mat=store.get("sim_m","eco"),level=store.get("sim_level","1"),theme=null,chap=null,cur=null,qs=[];
+const count=(m,th,st)=>SS.filter(s=>s.m===m&&s.th===th&&(!st||s.st===st)).length;
+function lab(k,l){return /^Ch\. /.test(l)?l.replace(/^Ch\. (\d+) — /,"$1 · "):dk(k)+" · "+l}
+const dk=k=>k.replace(/^[a-z]+/,"");
+const toHash=(m,th,st)=>"#"+m+"-"+(st||th).replace(/\./g,"-");
+
+/* ---------- Accueil ---------- */
+function renderHome(){
+  document.body.dataset.m=mat;
+  $("mTabs").innerHTML=SIM.matieres.map(([k,l])=>`<button class="tab" data-k="${k}" aria-pressed="${k===mat}">${l}</button>`).join("");
+  $("lTabs").innerHTML=LV.map(([k,l])=>`<button class="tab" data-k="${k}" aria-pressed="${k===level}">${l}</button>`).join("");
+  $("mTabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{mat=b.dataset.k;store.set("sim_m",mat);renderHome()});
+  $("lTabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{level=b.dataset.k;store.set("sim_level",level);renderHome()});
+  const ths=T.filter(t=>t.m===mat&&t.lv===level);
+  $("list").innerHTML=ths.length?ths.map(t=>`<div class="th"><span class="n">${t.label||"Thème "+t.id}</span><b>${t.titre}</b><div class="chaps">
+    <button class="chap all" data-h="${toHash(t.m,t.id)}">Tout le thème <span>${count(t.m,t.id)} situations</span></button>
+    ${t.subs.map(([k,l])=>{const n=count(t.m,t.id,k);return `<button class="chap" data-h="${toHash(t.m,t.id,k)}" ${n?"":"disabled"}>${lab(k,l)} <span>${n?n+" situation"+(n>1?"s":""):"bientôt"}</span></button>`}).join("")}</div></div>`).join("")
+   :`<p class="empty">Les simulations de cette matière arrivent bientôt.</p>`;
+  $("list").querySelectorAll(".chap").forEach(b=>b.onclick=()=>{location.hash=b.dataset.h});
+}
+function show(v){["home","sim"].forEach(id=>$(id).classList.toggle("hidden",v!==id));["bar","homeBtn","newBtn"].forEach(id=>$(id).classList.toggle("hidden",v!=="sim"))}
+function route(){
+  const m=location.hash.match(/^#(eco|droit|msgn)-([a-z0-9-]+)$/);
+  let t=null,st=null;
+  if(m){const parts=m[2].split("-");t=T.find(x=>x.m===m[1]&&x.id===parts[0]);if(t&&parts.length>1){st=parts.join(".");if(!t.subs.find(s=>s[0]===st))t=null}}
+  if(!t||!count(t.m,t.id,st)){theme=null;show("home");$("kicker").textContent="Prof 4.0 · STMG";$("title").textContent="Simulations d'études de cas";renderHome();return}
+  theme=t;chap=st;mat=t.m;level=t.lv;document.body.dataset.m=mat;show("sim");
+  const mName=SIM.matieres.find(x=>x[0]===mat)[1],sub=st&&t.subs.find(s=>s[0]===st);
+  $("kicker").textContent=(t.lv==="1"?"Première":"Terminale")+" · "+mName+" · "+(t.label||"Thème "+t.id);
+  $("title").textContent=sub?lab(st,sub[1]):t.titre;
+  start();
+}
+
+/* ---------- Tirage ---------- */
+function pick(){
+  const pool0=SS.filter(s=>s.m===mat&&s.th===theme.id&&(!chap||s.st===chap));
+  const key="sim_seen_"+mat+theme.id;let seen=store.get(key,[]);
+  let pool=pool0.filter(s=>!seen.includes(s.id)&&(!cur||s.id!==cur.id));
+  if(!pool.length){seen=[];pool=pool0.length>1?pool0.filter(s=>!cur||s.id!==cur.id):pool0}
+  const s=pool[Math.floor(Math.random()*pool.length)];seen.push(s.id);store.set(key,seen);return s;
+}
+
+/* ---------- Sujet ---------- */
+function doc(d,i){
+  const head=`<h3>Document ${i+1} — ${d.ti}</h3>`;
+  const L=i=>(d.left||[]).includes(i)?' style="text-align:left;white-space:normal"':"";
+  if(d.t==="table")return head+`<div class="scroll"><table><thead><tr>${d.h.map((x,i)=>`<th${L(i)}>${x}</th>`).join("")}</tr></thead><tbody>${d.r.map(r=>`<tr>${r.map((c,i)=>`<td${L(i)}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${d.src?`<p class="src">${d.src}</p>`:""}`;
+  return head+`<blockquote>${d.b}</blockquote>${d.src?`<p class="src">${d.src}</p>`:""}`;
+}
+function renderSujet(s){
+  const subL=(theme.subs.find(x=>x[0]===s.st)||[,""])[1];
+  $("sujet").innerHTML=`<span class="tag">${lab(s.st,subL)}</span><h2>${s.titre}</h2><p style="margin:0">${s.ctx}</p>${s.docs.map(doc).join("")}<p class="src">Situation fictive créée pour l'entraînement.</p>`;
+}
+
+/* ---------- Questions ---------- */
+const GRIDS={
+ std:{label:"",tip:"Rédigez comme en contrôle : notion, justification par le document, explication.",c:["J'ai utilisé le vocabulaire précis de la matière","J'ai justifié avec un élément ou un chiffre du document","J'ai expliqué le mécanisme (le « parce que »)","J'ai répondu à toutes les parties de la question"]},
+ arg:{label:"Argumentation (type bac) : ",tip:"Comme au bac : prenez position, puis développez au moins trois arguments (affirmation, mécanisme, illustration tirée des documents).",big:1,c:["Ma position est claire et se comprend tout au long du texte","J'ai développé au moins trois arguments","Chaque argument contient une affirmation, un mécanisme et, si possible, une illustration","J'ai exploité les documents et défini précisément les notions"]},
+ qual:{label:"Qualification juridique : ",tip:"Méthode en 4 étapes : les personnes, la relation juridique, les événements et leurs conséquences, puis le désaccord. On nomme juridiquement les faits, on ne résout pas encore le litige.",big:1,c:["J'ai qualifié les personnes (physique ou morale, consommateur, professionnel, salarié, employeur…)","J'ai qualifié la relation juridique (nature du contrat, créancier, débiteur, tiers)","J'ai qualifié les événements et leurs conséquences (acte ou fait juridique, inexécution, types de dommages)","J'ai formulé le désaccord sans dire qui a raison, et sans inventer d'information"]},
+ syl:{label:"Raisonnement juridique : ",tip:"Raisonnez en trois temps : la règle de droit (et sa source), son application aux faits du cas, puis la solution.",big:1,c:["J'ai énoncé la ou les règles de droit applicables, avec leur source","J'ai appliqué chaque condition de la règle aux faits du cas","J'ai justifié chaque étape par un élément précis de la situation","J'ai conclu clairement sur la solution"]},
+ msg:{label:"Argumentation (épreuve de MSGN) : ",tip:"Comme au bac : une introduction qui définit les notions, puis au moins deux idées appuyées sur des éléments chiffrés ou précis du dossier, et une courte conclusion qui répond à la question (une quinzaine de lignes).",big:1,c:["J'ai défini les notions de management utiles","J'ai développé au moins deux idées distinctes, chacune expliquée","J'ai appuyé chaque idée sur des éléments du dossier (chiffres, faits)","J'ai conclu en répondant précisément à la question posée"]},
+ refl:{label:"Question de réflexion : ",tip:"Définissez la notion centrale, puis développez au moins deux idées distinctes, chacune expliquée et illustrée.",big:1,c:["J'ai défini la notion centrale","J'ai développé au moins deux idées distinctes","J'ai utilisé un vocabulaire juridique précis","Chaque idée est expliquée et illustrée par un exemple"]}};
+const gridOf=x=>GRIDS[x.g||(x.arg?"arg":"std")];
+function prep(s){
+  return s.q.map(q=>{
+    const x=Object.assign({},q);
+    if(x.t==="qcm"){x.order=x.keep?x.o.map((_,i)=>i):shuffle(x.o.map((_,i)=>i));x.pts=1}
+    if(x.t==="cls"){x.items=shuffle(x.items);x.pts=x.items.length}
+    if(x.t==="num")x.pts=1;
+    if(x.t==="red")x.pts=0;
+    return x;
+  });
+}
+function renderQs(){
+  const tot=qs.reduce((a,x)=>a+x.pts,0),nr=qs.filter(x=>x.t==="red").length;
+  $("questions").innerHTML=`<span class="tag">Questions · ${tot} points${nr?" + "+nr+(nr>1?" questions rédigées":" question rédigée"):""}</span>`+qs.map((x,i)=>{
+    let b="";const G=x.t==="red"&&gridOf(x);
+    if(x.t==="qcm")b=`<div class="opts">${x.order.map(k=>`<label class="opt" data-k="${k}"><input type="radio" name="q${i}" value="${k}"> ${x.o[k]}</label>`).join("")}</div>`;
+    if(x.t==="cls")b=x.items.map(([m],j)=>`<div class="cls"><span>${m}</span><select id="c${i}_${j}" aria-label="Votre réponse"><option value="">Choisir…</option>${x.cats.map(c=>`<option>${c}</option>`).join("")}</select></div>`).join("");
+    if(x.t==="num")b=`<div class="num"><input type="text" inputmode="decimal" id="n${i}" placeholder="Votre réponse" autocomplete="off"><span>${x.u||""}</span></div>`;
+    if(x.t==="red")b=`<p class="hint">${G.tip}</p><textarea id="t${i}" ${G.big?'style="min-height:230px"':""} placeholder="Votre réponse…"></textarea>`;
+    return `<div class="q"><div class="qh"><b>${i+1}. ${G?G.label:""}${x.h}</b><span class="pts">${x.pts?x.pts+" pt"+(x.pts>1?"s":""):"autoévaluation"}</span></div>${b}<div id="f${i}"></div></div>`;
+  }).join("");
+}
+function correct(){
+  let got=0,tot=0;
+  qs.forEach((x,i)=>{
+    const f=$("f"+i);tot+=x.pts;
+    if(x.t==="qcm"){
+      const sel=document.querySelector(`input[name=q${i}]:checked`),v=sel?+sel.value:null,ok=v===x.a;
+      document.querySelectorAll(`#questions input[name=q${i}]`).forEach(inp=>{const o=inp.parentElement,k=+o.dataset.k;o.classList.toggle("good",k===x.a);o.classList.toggle("bad",k===v&&!ok)});
+      if(ok)got++;
+      f.innerHTML=`<div class="pen ${ok?"ok":""}">${ok?"Bien vu !":v===null?"Pas de réponse":"Non…"}</div><div class="expl ${ok?"ok":""}">${x.e}</div>`;
+    }
+    if(x.t==="cls"){
+      let n=0;const li=x.items.map(([m,c,ex],j)=>{const el=$(`c${i}_${j}`),ok=el.value===c;el.classList.toggle("good",ok);el.classList.toggle("bad",!ok);if(ok)n++;
+        return `<li><b>${m}</b> → ${c}${ok?"":` <span style="color:var(--red)">(vous : ${el.value||"aucune réponse"})</span>`}${ex?". "+ex:""}</li>`}).join("");
+      got+=n;const all=n===x.items.length;
+      f.innerHTML=`<div class="pen ${all?"ok":""}">${n} / ${x.items.length}</div><div class="expl ${all?"ok":""}">${x.e?`<p style="margin:0 0 6px">${x.e}</p>`:""}<ul>${li}</ul></div>`;
+    }
+    if(x.t==="num"){
+      const el=$("n"+i),v=parseNum(el.value),tol=x.tol??0.01;let ok=v!==null&&Math.abs(v-x.a)<=tol,msg;
+      if(ok)msg="Exact !";else if(v===null)msg="Pas de réponse";else if(x.a!==0&&Math.abs(-v-x.a)<=tol)msg="Attention au signe !";else msg="Ce n'est pas le bon résultat";
+      el.classList.toggle("good",ok);el.classList.toggle("bad",!ok);if(ok)got++;
+      f.innerHTML=`<div class="pen ${ok?"ok":""}">${msg}</div><div class="expl ${ok?"ok":""}">${x.e}</div>`;
+    }
+    if(x.t==="red"){
+      const G=gridOf(x),txt=norm($("t"+i).value);
+      const kw=x.k.map(([lab,vars])=>{const y=vars.some(v=>txt.includes(norm(v)));return `<span class="${y?"y":"n"}">${y?"✓":"✗"} ${lab}</span>`}).join("");
+      f.innerHTML=`<div class="corr"><h4>Notions attendues dans votre réponse</h4><div class="kw">${kw}</div><h4>${x.g==="arg"||x.arg||x.g==="refl"?"Pistes de corrigé (tout autre argument pertinent est accepté)":"Corrigé type"}</h4><p style="margin:0 0 10px">${x.c}</p>
+      <h4>Autoévaluation</h4><div class="crit">${G.c.map(c=>`<label><input type="checkbox" class="ae"> ${c}</label>`).join("")}</div><div class="pen" id="ae${i}"></div></div>`;
+      f.querySelectorAll(".ae").forEach(c=>c.addEventListener("change",()=>{$("ae"+i).textContent=(G.label||"Question rédigée : ")+f.querySelectorAll(".ae:checked").length+" / 4 critères"}));
+    }
+  });
+  $("score").textContent=got+" / "+tot;
+  $("scoreTxt").textContent=got===tot?"Sans faute sur les questions fermées !":"Relisez les explications, puis tentez une nouvelle situation.";
+  $("checkBtn").classList.add("hidden");$("againBtn").classList.remove("hidden");
+  document.querySelectorAll("#questions input:not(.ae),#questions select,#questions textarea").forEach(e=>e.disabled=true);
+}
+function start(){
+  cur=pick();qs=prep(cur);renderSujet(cur);renderQs();
+  $("score").textContent="";$("scoreTxt").textContent="Répondez comme en contrôle, puis faites corriger.";
+  $("checkBtn").classList.remove("hidden");$("againBtn").classList.add("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("homeBtn").addEventListener("click",()=>{location.hash=""});
+$("newBtn").addEventListener("click",start);$("againBtn").addEventListener("click",start);$("checkBtn").addEventListener("click",correct);
+window.addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>
