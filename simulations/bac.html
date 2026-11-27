@@ -148,7 +148,7 @@ body[data-e=de]{--band:#6b2d5c}body[data-e=msgn]{--band:#0f6e6e}body[data-e=home
 <main>
   <section id="home">
     <div class="sheet">
-      <p style="margin-top:0">Des sujets complets, au format de l'épreuve écrite du baccalauréat (4 heures, note sur 20 dont 2 points de maîtrise de la langue). Composez comme le jour de l'examen : votre copie est enregistrée automatiquement dans ce navigateur. Quand vous avez terminé, rendez votre copie pour découvrir le corrigé rédigé et le barème détaillé.</p>
+      <p style="margin-top:0" id="homeIntro"></p><p id="nivSwitch" style="font-weight:600"></p>
       <div id="cards"></div>
     </div>
   </section>
@@ -171,6 +171,8 @@ body[data-e=de]{--band:#6b2d5c}body[data-e=msgn]{--band:#0f6e6e}body[data-e=home
 <script src="data/bacs2.js"></script>
 <script src="data/bacs3.js"></script>
 <script src="data/bacs4.js"></script>
+<script src="data/p1droit.js"></script>
+<script src="data/p1eco.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const norm=t=>(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"'").replace(/\s+/g," ");
@@ -178,14 +180,17 @@ const fmt=x=>(Math.round(x*100)/100).toString().replace(".",",");
 const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const esc=t=>(t||"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 let cur=null,timer=null;
+const NIV=(()=>{try{return new URLSearchParams(location.search).get("niveau")==="1"?"1":"T"}catch(e){return "T"}})();
+const isP=b=>b.niv==="1";
 function home(){
-  document.body.dataset.e="home";$("title").textContent="Bacs blancs corrigés";$("kicker").textContent="Prof 4.0 · STMG · Terminale";
+  document.body.dataset.e="home";$("title").textContent=NIV==="1"?"Mini bacs blancs corrigés":"Bacs blancs corrigés";$("kicker").textContent="Prof 4.0 · STMG · "+(NIV==="1"?"Première":"Terminale");
+  $("homeIntro").textContent=NIV==="1"?"Des mini bacs blancs construits uniquement sur le programme de Première, chapitre après chapitre (1 h 30, notés sur 20). Votre copie est enregistrée automatiquement dans ce navigateur. Quand vous avez terminé, rendez votre copie pour découvrir le corrigé rédigé et le barème détaillé.":"Des sujets complets, au format de l'épreuve écrite du baccalauréat (4 heures, note sur 20 dont 2 points de maîtrise de la langue). Composez comme le jour de l'examen : votre copie est enregistrée automatiquement dans ce navigateur. Quand vous avez terminé, rendez votre copie pour découvrir le corrigé rédigé et le barème détaillé.";
   ["home"].forEach(i=>$(i).classList.remove("hidden"));["exam","bar","homeBtn"].forEach(i=>$(i).classList.add("hidden"));
   const card=b=>{const st=store.get("bac:"+b.id+":state",{});
     return `<div class="card"><span class="ep">${b.epreuve}</span><b>${b.titre}</b><p>${b.resume}</p>
     <p>${st.done?"Copie rendue · note : "+fmt(st.note)+" / 20":(st.started?"Copie en cours":"Non commencé")}</p>
     <button data-id="${b.id}">${st.done?"Revoir la correction":(st.started?"Reprendre":"Commencer")}</button></div>`};
-  $("cards").innerHTML=[["de","Droit et économie"],["msgn","Management, sciences de gestion et numérique"]].map(([e,t])=>{const l=BACS.filter(b=>b.e===e);return l.length?`<h3 class="grp">${t} <small>${l.length} sujets</small></h3><div class="cards">${l.map(card).join("")}</div>`:""}).join("");
+  $("cards").innerHTML=(NIV==="1"?[["droit1","Droit"],["eco1","Économie"]]:[["de","Droit et économie"],["msgn","Management, sciences de gestion et numérique"]]).map(([e,t])=>{const l=BACS.filter(b=>b.e===e&&(NIV==="1")===isP(b));return l.length?`<h3 class="grp">${t} <small>${l.length} sujets</small></h3><div class="cards">${l.map(card).join("")}</div>`:""}).join("");
   $("cards").querySelectorAll("button").forEach(x=>x.onclick=()=>{location.hash="bac-"+x.dataset.id});
   clearInterval(timer);
 }
@@ -230,11 +235,11 @@ function doc(d){
 }
 function open(id){
   const b=BACS.find(x=>x.id===id);if(!b){home();return}
-  cur=b;document.body.dataset.e=b.e;$("title").textContent=b.titre;$("kicker").textContent="Bac blanc · "+b.epreuve;
+  cur=b;document.body.dataset.e=b.e;$("title").textContent=b.titre;$("kicker").textContent=(isP(b)?"Mini bac blanc · Première · ":"Bac blanc · ")+b.epreuve;
   $("home").classList.add("hidden");["exam","bar","homeBtn"].forEach(i=>$(i).classList.remove("hidden"));
   const st=store.get("bac:"+b.id+":state",{});
   $("cover").innerHTML=`<span class="tag">${b.epreuve}</span><h2>${b.titre}</h2>${b.consignes}
-   <div class="meta"><span class="tag">Durée : 4 heures</span><span class="tag">Calculatrice autorisée</span><span class="tag">Note sur 20 dont 2 points de maîtrise de la langue</span></div>`;
+   <div class="meta"><span class="tag">Durée : ${b.duree>=60?Math.floor(b.duree/60)+" h"+(b.duree%60?" "+(b.duree%60):""):b.duree+" min"}</span><span class="tag">Calculatrice autorisée</span><span class="tag">${b.langue===false?"Note sur 20":"Note sur 20 dont 2 points de maîtrise de la langue"}</span></div>`;
   const ans=store.get("bac:"+b.id+":ans",{});
   $("parts").innerHTML=b.parties.map(p=>`<div class="sheet part"><h2>${p.titre}<small>${p.sur?`notée sur ${p.sur}, ramenée à ${fmt(p.pts)} points`:fmt(p.pts)+" points"}</small></h2>${p.intro||""}
     ${p.dossiers.map(d=>`${d.titre?`<h3 class="dossier">${d.titre}</h3>`:""}${d.intro||""}${(d.docs||[]).map(doc).join("")}
@@ -278,7 +283,7 @@ function correct(fresh){
   $("langue").innerHTML=`<h2>Maîtrise de la langue <small style="font-size:16px;color:var(--soft)">2 points</small></h2>
    <p class="hint">Relisez votre copie et soyez honnête : ces 2 points évaluent le respect des normes orthographiques et syntaxiques sur l'ensemble de la copie. Votre professeur reste seul juge.</p>
    ${L.map((l,i)=>`<label class="brow"><input type="checkbox" data-q="langue" data-i="${i}" ${ticks.langue[i]?"checked":""}><span class="lbl">${l}</span><span class="p">0,5 pt</span></label>`).join("")}<div class="qscore" id="qs-langue"></div>`;
-  $("langue").classList.remove("hidden");
+  if(b.langue===false){$("langue").innerHTML="";$("langue").classList.add("hidden")}else $("langue").classList.remove("hidden");
   document.querySelectorAll("#exam input[type=checkbox]").forEach(c=>c.onchange=()=>{const t=store.get("bac:"+b.id+":ticks",{});t[c.dataset.q][+c.dataset.i]=c.checked?1:0;store.set("bac:"+b.id+":ticks",t);score()});
   $("handIn").classList.add("hidden");$("resetBtn").classList.remove("hidden");$("total").classList.remove("hidden");
   const s=store.get("bac:"+b.id+":state",{});s.done=1;s.started=1;store.set("bac:"+b.id+":state",s);
@@ -290,7 +295,7 @@ function score(){
   const b=cur,t=store.get("bac:"+b.id+":ticks",{});let tot=0;const det=[];
   b.parties.forEach(p=>{let raw=0;p.dossiers.forEach(d=>d.qs.forEach(q=>{let v=rows(q).reduce((s,r,i)=>s+((t[q.id]||[])[i]?r[1]:0),0);v=Math.min(v,q.pts);raw+=v;$("qs-"+q.id).textContent=fmt(v)+" / "+fmt(q.pts)}));
     const sur=p.sur||p.pts,c=raw*p.pts/sur;tot+=c;if(p.sur)det.push(p.titre.replace("Partie ","")+" "+fmt(raw)+" / "+sur)});
-  const l=t.langue.reduce((s,x)=>s+x*0.5,0);tot+=l;$("qs-langue").textContent=fmt(l)+" / 2";tot=Math.round(tot*100)/100;
+  if(b.langue!==false){const l=t.langue.reduce((s,x)=>s+x*0.5,0);tot+=l;$("qs-langue").textContent=fmt(l)+" / 2";}tot=Math.round(tot*100)/100;
   $("total").innerHTML="Note : "+fmt(tot)+" / 20"+(det.length?` <small style="font-size:14px;color:var(--soft);font-weight:600">${det.join(" · ")}</small>`:"");const s=store.get("bac:"+b.id+":state",{});s.note=tot;store.set("bac:"+b.id+":state",s);
 }
 $("handIn").onclick=()=>{const a=store.get("bac:"+cur.id+":ans",{});const vide=allQs(cur).filter(q=>!(a[q.id]||"").trim()).length;

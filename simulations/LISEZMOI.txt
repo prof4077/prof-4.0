@@ -1,0 +1,30 @@
+SIMULATIONS D'ÉTUDES DE CAS — Prof 4.0 · STMG (Cours de M. Pineau)
+=====================================================================
+
+Contenu : 470 situations autocorrigées (sans IA), au moins 5 par chapitre.
+
+  Économie        Première  13 chapitres   65 situations
+  Économie        Terminale 12 chapitres   65 situations
+  Droit           Première  12 chapitres   60 situations
+  Droit           Terminale 12 chapitres   60 situations (format bac : qualification, argumentation, réflexion)
+  Management      Première  11 chapitres   55 situations
+  SDGN            Première  20 chapitres  100 situations (chapitres 01 à 20 du site)
+  MSGN            Terminale 13 chapitres   65 situations (chapitres 01 à 13 du site)
+  ---------------------------------------------------------------
+  TOTAL                     93 chapitres  470 situations · 1 696 questions dont 597 calculs vérifiés
+
+Structure du dossier
+  index.html   le moteur (affichage, correction, grilles d'autoévaluation)
+  data/        une situation = un objet dans un fichier .js (texte modifiable)
+
+Mise en ligne sur GitHub Pages
+  Le dossier « simulations » se place à la racine du site, à côté de index.html.
+  Les pages du site fournies dans le même paquet contiennent déjà les boutons d'accès.
+
+Liens directs vers un chapitre
+  simulations/index.html#eco-6-3        Économie, chapitre 6.3
+  simulations/index.html#droit-7-2      Droit, chapitre 7.2
+  simulations/index.html#msgn-t1-4      MSGN Terminale, chapitre 04
+  simulations/index.html#msgn-s3-5      SDGN Première, chapitre 16
+
+Test en local : ouvrir index.html dans un navigateur suffit.
