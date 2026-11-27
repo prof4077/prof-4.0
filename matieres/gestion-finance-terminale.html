@@ -368,6 +368,22 @@ footer summary:hover{color:var(--level-neon);}
 .tg-t{font-family:'Orbitron',sans-serif;font-weight:800;font-size:15px;color:#fff;margin-top:3px;line-height:1.3;}
 .tg-d{font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.45;}
 @media (max-width:640px){.theme-game{flex-wrap:wrap;gap:10px 12px;padding:12px 14px;}.tg-ico{width:38px;height:38px;}.tg-txt{flex:1 1 calc(100% - 52px);}.tg-t{font-size:14px;}.theme-game .status-ready{margin-left:50px;}}
+
+/* Boutons aux couleurs de leur type de ressource */
+.status-ready.btn-fiche{background:#2F5FFF;color:#fff;}
+.status-ready.btn-video{background:#FF3B3B;color:#04160a;}
+.status-ready.btn-podcast{background:#9B4FFF;color:#fff;}
+.status-ready.btn-jeu{background:#22C55E;color:#04160a;}
+.status-ready.btn-sim{background:#FF8A1F;color:#04160a;box-shadow:none;}
+.status-ready.btn-fiche .type-dot,.status-ready.btn-video .type-dot,.status-ready.btn-podcast .type-dot,
+.status-ready.btn-jeu .type-dot,.status-ready.btn-sim .type-dot{color:#fff;box-shadow:0 0 0 2px rgba(4,22,10,.85);}
+.status-ready.btn-fiche,.status-ready.btn-video,.status-ready.btn-podcast,.status-ready.btn-jeu,.status-ready.btn-sim{transition:filter .15s, box-shadow .15s, transform .15s;}
+.status-ready.btn-fiche:hover,.status-ready.btn-video:hover,.status-ready.btn-podcast:hover,.status-ready.btn-jeu:hover,.status-ready.btn-sim:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.status-ready.btn-fiche:hover{box-shadow:0 0 14px rgba(47,95,255,.6);}
+.status-ready.btn-video:hover{box-shadow:0 0 14px rgba(255,59,59,.6);}
+.status-ready.btn-podcast:hover{box-shadow:0 0 14px rgba(155,79,255,.6);}
+.status-ready.btn-jeu:hover{box-shadow:0 0 14px rgba(34,197,94,.6);}
+.status-ready.btn-sim:hover{box-shadow:0 0 14px rgba(255,138,31,.6);}
 </style>
 </head>
 <body>
@@ -571,7 +587,7 @@ footer summary:hover{color:var(--level-neon);}
         <h2 class="theme-title">Appliquer les règles comptables</h2>
       </div>
     </div></div>
-    <div class="theme-game"><div class="tg-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 5.6 8.2l-1.3 3.4a3 3 0 0 1-5 .9L20 21h-8l-2.3 2.5a3 3 0 0 1-5-.9l-1.3-3.4A6 6 0 0 1 9 11z"/><path d="M10 14.5v4M8 16.5h4"/></g><circle cx="21" cy="15.5" r="1.3" fill="currentColor"/><circle cx="23.5" cy="18" r="1.3" fill="currentColor"/></svg></div><div class="tg-txt"><div class="tg-k">Jeu du thème</div><div class="tg-t">Les comptes</div><div class="tg-d">Responsable financier d’un fabricant de vélos&nbsp;: enregistre la machine, arrête les comptes au 31 décembre, puis défends-les devant le banquier.</div></div><a href="../jeux/gestion-finance/les-comptes.html" target="_blank" class="status-ready"><span class="type-dot type-jeu"></span>Jouer</a></div>
+    <div class="theme-game"><div class="tg-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 5.6 8.2l-1.3 3.4a3 3 0 0 1-5 .9L20 21h-8l-2.3 2.5a3 3 0 0 1-5-.9l-1.3-3.4A6 6 0 0 1 9 11z"/><path d="M10 14.5v4M8 16.5h4"/></g><circle cx="21" cy="15.5" r="1.3" fill="currentColor"/><circle cx="23.5" cy="18" r="1.3" fill="currentColor"/></svg></div><div class="tg-txt"><div class="tg-k">Jeu du thème</div><div class="tg-t">Les comptes</div><div class="tg-d">Responsable financier d’un fabricant de vélos&nbsp;: enregistre la machine, arrête les comptes au 31 décembre, puis défends-les devant le banquier.</div></div><a href="../jeux/gestion-finance/les-comptes.html" target="_blank" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jouer</a></div>
   <div class="chapter-grid">
 
     <div class="chapter-card">
@@ -581,7 +597,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">L'informatisation de l'information financière</div>
           </div>
         </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch01-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/le-grand-cablage.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch01-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/le-grand-cablage.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -592,7 +608,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">Les mécanismes et les principes comptables de base</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch02-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/partie-double.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch02-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/partie-double.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -603,7 +619,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">Le processus achat-vente et le contrôle des informations comptables</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch03-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/commande-paiement.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch03-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/commande-paiement.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -614,7 +630,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">Le processus d'investissement</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch04-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/l-usure.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch04-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/l-usure.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -625,7 +641,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">Les traitements à la clôture de l'exercice</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch05-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/la-nuit-de-l-inventaire.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch05-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/la-nuit-de-l-inventaire.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -642,7 +658,7 @@ footer summary:hover{color:var(--level-neon);}
         <h2 class="theme-title">Analyser la situation de l'entreprise</h2>
       </div>
     </div></div>
-    <div class="theme-game"><div class="tg-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 5.6 8.2l-1.3 3.4a3 3 0 0 1-5 .9L20 21h-8l-2.3 2.5a3 3 0 0 1-5-.9l-1.3-3.4A6 6 0 0 1 9 11z"/><path d="M10 14.5v4M8 16.5h4"/></g><circle cx="21" cy="15.5" r="1.3" fill="currentColor"/><circle cx="23.5" cy="18" r="1.3" fill="currentColor"/></svg></div><div class="tg-txt"><div class="tg-k">Jeu du thème</div><div class="tg-t">Le diagnostic financier</div><div class="tg-d">Ventes record et découvert dépassé&nbsp;: trouve où dort l’argent (FRNG, BFR, trésorerie), agis, puis convaincs le banquier.</div></div><a href="../jeux/gestion-finance/le-diagnostic-financier.html" target="_blank" class="status-ready"><span class="type-dot type-jeu"></span>Jouer</a></div>
+    <div class="theme-game"><div class="tg-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 5.6 8.2l-1.3 3.4a3 3 0 0 1-5 .9L20 21h-8l-2.3 2.5a3 3 0 0 1-5-.9l-1.3-3.4A6 6 0 0 1 9 11z"/><path d="M10 14.5v4M8 16.5h4"/></g><circle cx="21" cy="15.5" r="1.3" fill="currentColor"/><circle cx="23.5" cy="18" r="1.3" fill="currentColor"/></svg></div><div class="tg-txt"><div class="tg-k">Jeu du thème</div><div class="tg-t">Le diagnostic financier</div><div class="tg-d">Ventes record et découvert dépassé&nbsp;: trouve où dort l’argent (FRNG, BFR, trésorerie), agis, puis convaincs le banquier.</div></div><a href="../jeux/gestion-finance/le-diagnostic-financier.html" target="_blank" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jouer</a></div>
   <div class="chapter-grid">
 
     <div class="chapter-card">
@@ -652,7 +668,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">Mesurer la performance&nbsp;: profitabilité et rentabilité</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch06-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/la-cascade-du-resultat.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch06-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/la-cascade-du-resultat.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -663,7 +679,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">L'analyse de la structure financière</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch07-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/les-fondations.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch07-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/les-fondations.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -680,7 +696,7 @@ footer summary:hover{color:var(--level-neon);}
         <h2 class="theme-title">Accompagner la prise de décision</h2>
       </div>
     </div></div>
-    <div class="theme-game"><div class="tg-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 5.6 8.2l-1.3 3.4a3 3 0 0 1-5 .9L20 21h-8l-2.3 2.5a3 3 0 0 1-5-.9l-1.3-3.4A6 6 0 0 1 9 11z"/><path d="M10 14.5v4M8 16.5h4"/></g><circle cx="21" cy="15.5" r="1.3" fill="currentColor"/><circle cx="23.5" cy="18" r="1.3" fill="currentColor"/></svg></div><div class="tg-txt"><div class="tg-k">Jeu du thème</div><div class="tg-t">Les décisions</div><div class="tg-d">Le vélo électrique&nbsp;: fixer le prix sur la marge, juger une commande sous le coût complet, financer la machine, passer le printemps, partager le bénéfice.</div></div><a href="../jeux/gestion-finance/les-decisions.html" target="_blank" class="status-ready"><span class="type-dot type-jeu"></span>Jouer</a></div>
+    <div class="theme-game"><div class="tg-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 5.6 8.2l-1.3 3.4a3 3 0 0 1-5 .9L20 21h-8l-2.3 2.5a3 3 0 0 1-5-.9l-1.3-3.4A6 6 0 0 1 9 11z"/><path d="M10 14.5v4M8 16.5h4"/></g><circle cx="21" cy="15.5" r="1.3" fill="currentColor"/><circle cx="23.5" cy="18" r="1.3" fill="currentColor"/></svg></div><div class="tg-txt"><div class="tg-k">Jeu du thème</div><div class="tg-t">Les décisions</div><div class="tg-d">Le vélo électrique&nbsp;: fixer le prix sur la marge, juger une commande sous le coût complet, financer la machine, passer le printemps, partager le bénéfice.</div></div><a href="../jeux/gestion-finance/les-decisions.html" target="_blank" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jouer</a></div>
   <div class="chapter-grid">
 
     <div class="chapter-card">
@@ -690,7 +706,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">Les modes de financement</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch08-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/le-plan-de-financement.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch08-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/le-plan-de-financement.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -701,7 +717,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">L'optimisation de la trésorerie</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch09-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/le-thermometre.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch09-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/le-thermometre.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -712,7 +728,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">L'affectation du résultat&nbsp;: réserves ou dividendes&nbsp;?</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch10-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/le-partage-du-benefice.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch10-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/le-partage-du-benefice.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -723,7 +739,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">Le coût complet&nbsp;: un outil d'aide à la décision</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch11-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/le-cout-complet.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch11-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/le-cout-complet.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -734,7 +750,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">Le coût partiel, le coût marginal et le coût spécifique</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch12-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/la-commande-mystere.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/gf/gf-ch12-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/gestion-finance/la-commande-mystere.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 

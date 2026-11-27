@@ -368,6 +368,22 @@ footer summary:hover{color:var(--level-neon);}
 .tg-t{font-family:'Orbitron',sans-serif;font-weight:800;font-size:15px;color:#fff;margin-top:3px;line-height:1.3;}
 .tg-d{font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.45;}
 @media (max-width:640px){.theme-game{flex-wrap:wrap;gap:10px 12px;padding:12px 14px;}.tg-ico{width:38px;height:38px;}.tg-txt{flex:1 1 calc(100% - 52px);}.tg-t{font-size:14px;}.theme-game .status-ready{margin-left:50px;}}
+
+/* Boutons aux couleurs de leur type de ressource */
+.status-ready.btn-fiche{background:#2F5FFF;color:#fff;}
+.status-ready.btn-video{background:#FF3B3B;color:#04160a;}
+.status-ready.btn-podcast{background:#9B4FFF;color:#fff;}
+.status-ready.btn-jeu{background:#22C55E;color:#04160a;}
+.status-ready.btn-sim{background:#FF8A1F;color:#04160a;box-shadow:none;}
+.status-ready.btn-fiche .type-dot,.status-ready.btn-video .type-dot,.status-ready.btn-podcast .type-dot,
+.status-ready.btn-jeu .type-dot,.status-ready.btn-sim .type-dot{color:#fff;box-shadow:0 0 0 2px rgba(4,22,10,.85);}
+.status-ready.btn-fiche,.status-ready.btn-video,.status-ready.btn-podcast,.status-ready.btn-jeu,.status-ready.btn-sim{transition:filter .15s, box-shadow .15s, transform .15s;}
+.status-ready.btn-fiche:hover,.status-ready.btn-video:hover,.status-ready.btn-podcast:hover,.status-ready.btn-jeu:hover,.status-ready.btn-sim:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.status-ready.btn-fiche:hover{box-shadow:0 0 14px rgba(47,95,255,.6);}
+.status-ready.btn-video:hover{box-shadow:0 0 14px rgba(255,59,59,.6);}
+.status-ready.btn-podcast:hover{box-shadow:0 0 14px rgba(155,79,255,.6);}
+.status-ready.btn-jeu:hover{box-shadow:0 0 14px rgba(34,197,94,.6);}
+.status-ready.btn-sim:hover{box-shadow:0 0 14px rgba(255,138,31,.6);}
 </style>
 </head>
 <body>
@@ -571,7 +587,7 @@ footer summary:hover{color:var(--level-neon);}
         <h2 class="theme-title">Les compétences au service de l'organisation et l'organisation au service du développement des compétences</h2>
       </div>
     </div></div>
-    <div class="theme-game"><div class="tg-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 5.6 8.2l-1.3 3.4a3 3 0 0 1-5 .9L20 21h-8l-2.3 2.5a3 3 0 0 1-5-.9l-1.3-3.4A6 6 0 0 1 9 11z"/><path d="M10 14.5v4M8 16.5h4"/></g><circle cx="21" cy="15.5" r="1.3" fill="currentColor"/><circle cx="23.5" cy="18" r="1.3" fill="currentColor"/></svg></div><div class="tg-txt"><div class="tg-k">Jeu du thème</div><div class="tg-t">Les compétences</div><div class="tg-d">Hôtel-restaurant Les Embruns&nbsp;: recruter un chef sans discriminer, intégrer les saisonniers, évaluer, former et préparer la relève.</div></div><a href="../jeux/rh/les-competences.html" target="_blank" class="status-ready"><span class="type-dot type-jeu"></span>Jouer</a></div>
+    <div class="theme-game"><div class="tg-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 5.6 8.2l-1.3 3.4a3 3 0 0 1-5 .9L20 21h-8l-2.3 2.5a3 3 0 0 1-5-.9l-1.3-3.4A6 6 0 0 1 9 11z"/><path d="M10 14.5v4M8 16.5h4"/></g><circle cx="21" cy="15.5" r="1.3" fill="currentColor"/><circle cx="23.5" cy="18" r="1.3" fill="currentColor"/></svg></div><div class="tg-txt"><div class="tg-k">Jeu du thème</div><div class="tg-t">Les compétences</div><div class="tg-d">Hôtel-restaurant Les Embruns&nbsp;: recruter un chef sans discriminer, intégrer les saisonniers, évaluer, former et préparer la relève.</div></div><a href="../jeux/rh/les-competences.html" target="_blank" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jouer</a></div>
   <div class="chapter-grid">
 
     <div class="chapter-card">
@@ -581,7 +597,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">Les compétences et la gestion prévisionnelle des emplois</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch01-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/anticiper.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch01-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/anticiper.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -592,7 +608,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">Le recrutement, l'accueil et l'intégration</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch02-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/la-perle-rare.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch02-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/la-perle-rare.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -603,7 +619,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">L'évaluation des compétences et du travail</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch03-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/l-entretien.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch03-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/l-entretien.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -614,7 +630,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">La formation, l'employabilité et la mobilité professionnelle</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch04-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/monter-en-competences.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch04-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/monter-en-competences.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -631,7 +647,7 @@ footer summary:hover{color:var(--level-neon);}
         <h2 class="theme-title">Des facteurs de motivation et de satisfaction&nbsp;: qualité de vie au travail et rémunération</h2>
       </div>
     </div></div>
-    <div class="theme-game"><div class="tg-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 5.6 8.2l-1.3 3.4a3 3 0 0 1-5 .9L20 21h-8l-2.3 2.5a3 3 0 0 1-5-.9l-1.3-3.4A6 6 0 0 1 9 11z"/><path d="M10 14.5v4M8 16.5h4"/></g><circle cx="21" cy="15.5" r="1.3" fill="currentColor"/><circle cx="23.5" cy="18" r="1.3" fill="currentColor"/></svg></div><div class="tg-txt"><div class="tg-k">Jeu du thème</div><div class="tg-t">Motivation et rémunération</div><div class="tg-d">Absences et départs aux Embruns&nbsp;: conditions de travail, rémunération globale, égalité femmes-hommes et reconnaissance. Aïcha restera-t-elle&nbsp;?</div></div><a href="../jeux/rh/motivation-et-remuneration.html" target="_blank" class="status-ready"><span class="type-dot type-jeu"></span>Jouer</a></div>
+    <div class="theme-game"><div class="tg-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 5.6 8.2l-1.3 3.4a3 3 0 0 1-5 .9L20 21h-8l-2.3 2.5a3 3 0 0 1-5-.9l-1.3-3.4A6 6 0 0 1 9 11z"/><path d="M10 14.5v4M8 16.5h4"/></g><circle cx="21" cy="15.5" r="1.3" fill="currentColor"/><circle cx="23.5" cy="18" r="1.3" fill="currentColor"/></svg></div><div class="tg-txt"><div class="tg-k">Jeu du thème</div><div class="tg-t">Motivation et rémunération</div><div class="tg-d">Absences et départs aux Embruns&nbsp;: conditions de travail, rémunération globale, égalité femmes-hommes et reconnaissance. Aïcha restera-t-elle&nbsp;?</div></div><a href="../jeux/rh/motivation-et-remuneration.html" target="_blank" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jouer</a></div>
   <div class="chapter-grid">
 
     <div class="chapter-card">
@@ -641,7 +657,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">La motivation et la qualité de vie au travail</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch05-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/bien-au-travail.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch05-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/bien-au-travail.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -652,7 +668,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">Les conditions de travail et l'ergonomie</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch06-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/adapter-le-travail.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch06-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/adapter-le-travail.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -663,7 +679,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">La santé, la sécurité et la protection sociale</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch07-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/zero-accident.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch07-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/zero-accident.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -674,7 +690,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">La rémunération et la reconnaissance du travail</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch08-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/juste-salaire.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch08-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/juste-salaire.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -691,7 +707,7 @@ footer summary:hover{color:var(--level-neon);}
         <h2 class="theme-title">La recherche de cohésion, un levier d'amélioration des relations de travail et du climat social</h2>
       </div>
     </div></div>
-    <div class="theme-game"><div class="tg-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 5.6 8.2l-1.3 3.4a3 3 0 0 1-5 .9L20 21h-8l-2.3 2.5a3 3 0 0 1-5-.9l-1.3-3.4A6 6 0 0 1 9 11z"/><path d="M10 14.5v4M8 16.5h4"/></g><circle cx="21" cy="15.5" r="1.3" fill="currentColor"/><circle cx="23.5" cy="18" r="1.3" fill="currentColor"/></svg></div><div class="tg-txt"><div class="tg-k">Jeu du thème</div><div class="tg-t">La cohésion</div><div class="tg-d">Salle contre cuisine, un chef qui humilie, une rumeur de vente et une négociation avec le CSE&nbsp;: retisser l’équipe avant l’été.</div></div><a href="../jeux/rh/la-cohesion.html" target="_blank" class="status-ready"><span class="type-dot type-jeu"></span>Jouer</a></div>
+    <div class="theme-game"><div class="tg-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 5.6 8.2l-1.3 3.4a3 3 0 0 1-5 .9L20 21h-8l-2.3 2.5a3 3 0 0 1-5-.9l-1.3-3.4A6 6 0 0 1 9 11z"/><path d="M10 14.5v4M8 16.5h4"/></g><circle cx="21" cy="15.5" r="1.3" fill="currentColor"/><circle cx="23.5" cy="18" r="1.3" fill="currentColor"/></svg></div><div class="tg-txt"><div class="tg-k">Jeu du thème</div><div class="tg-t">La cohésion</div><div class="tg-d">Salle contre cuisine, un chef qui humilie, une rumeur de vente et une négociation avec le CSE&nbsp;: retisser l’équipe avant l’été.</div></div><a href="../jeux/rh/la-cohesion.html" target="_blank" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jouer</a></div>
   <div class="chapter-grid">
 
     <div class="chapter-card">
@@ -701,7 +717,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">Les relations professionnelles et la gestion des conflits</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch09-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/desamorcer.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch09-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/desamorcer.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -712,7 +728,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">Le dialogue social et la négociation collective</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch10-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/la-table-de-negociation.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch10-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/la-table-de-negociation.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -723,7 +739,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">La communication RH au service de la cohésion</div>
         </div>
       </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch11-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/marque-employeur.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/rh/rh-ch11-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/rh/marque-employeur.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 

@@ -368,6 +368,22 @@ footer summary:hover{color:var(--level-neon);}
 .tg-t{font-family:'Orbitron',sans-serif;font-weight:800;font-size:15px;color:#fff;margin-top:3px;line-height:1.3;}
 .tg-d{font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.45;}
 @media (max-width:640px){.theme-game{flex-wrap:wrap;gap:10px 12px;padding:12px 14px;}.tg-ico{width:38px;height:38px;}.tg-txt{flex:1 1 calc(100% - 52px);}.tg-t{font-size:14px;}.theme-game .status-ready{margin-left:50px;}}
+
+/* Boutons aux couleurs de leur type de ressource */
+.status-ready.btn-fiche{background:#2F5FFF;color:#fff;}
+.status-ready.btn-video{background:#FF3B3B;color:#04160a;}
+.status-ready.btn-podcast{background:#9B4FFF;color:#fff;}
+.status-ready.btn-jeu{background:#22C55E;color:#04160a;}
+.status-ready.btn-sim{background:#FF8A1F;color:#04160a;box-shadow:none;}
+.status-ready.btn-fiche .type-dot,.status-ready.btn-video .type-dot,.status-ready.btn-podcast .type-dot,
+.status-ready.btn-jeu .type-dot,.status-ready.btn-sim .type-dot{color:#fff;box-shadow:0 0 0 2px rgba(4,22,10,.85);}
+.status-ready.btn-fiche,.status-ready.btn-video,.status-ready.btn-podcast,.status-ready.btn-jeu,.status-ready.btn-sim{transition:filter .15s, box-shadow .15s, transform .15s;}
+.status-ready.btn-fiche:hover,.status-ready.btn-video:hover,.status-ready.btn-podcast:hover,.status-ready.btn-jeu:hover,.status-ready.btn-sim:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.status-ready.btn-fiche:hover{box-shadow:0 0 14px rgba(47,95,255,.6);}
+.status-ready.btn-video:hover{box-shadow:0 0 14px rgba(255,59,59,.6);}
+.status-ready.btn-podcast:hover{box-shadow:0 0 14px rgba(155,79,255,.6);}
+.status-ready.btn-jeu:hover{box-shadow:0 0 14px rgba(34,197,94,.6);}
+.status-ready.btn-sim:hover{box-shadow:0 0 14px rgba(255,138,31,.6);}
 </style>
 </head>
 <body>
@@ -571,7 +587,7 @@ footer summary:hover{color:var(--level-neon);}
         <h2 class="theme-title">La définition de l'offre</h2>
       </div>
     </div></div>
-    <div class="theme-game"><div class="tg-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 5.6 8.2l-1.3 3.4a3 3 0 0 1-5 .9L20 21h-8l-2.3 2.5a3 3 0 0 1-5-.9l-1.3-3.4A6 6 0 0 1 9 11z"/><path d="M10 14.5v4M8 16.5h4"/></g><circle cx="21" cy="15.5" r="1.3" fill="currentColor"/><circle cx="23.5" cy="18" r="1.3" fill="currentColor"/></svg></div><div class="tg-txt"><div class="tg-k">Jeu du thème</div><div class="tg-t">L’offre</div><div class="tg-d">Pulpe, smoothies nantais&nbsp;: choisir sa cible, sa recette, son prix et l’expérience client, puis tenir face à un géant à 1,99 €.</div></div><a href="../jeux/mercatique/l-offre.html" target="_blank" class="status-ready"><span class="type-dot type-jeu"></span>Jouer</a></div>
+    <div class="theme-game"><div class="tg-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 5.6 8.2l-1.3 3.4a3 3 0 0 1-5 .9L20 21h-8l-2.3 2.5a3 3 0 0 1-5-.9l-1.3-3.4A6 6 0 0 1 9 11z"/><path d="M10 14.5v4M8 16.5h4"/></g><circle cx="21" cy="15.5" r="1.3" fill="currentColor"/><circle cx="23.5" cy="18" r="1.3" fill="currentColor"/></svg></div><div class="tg-txt"><div class="tg-k">Jeu du thème</div><div class="tg-t">L’offre</div><div class="tg-d">Pulpe, smoothies nantais&nbsp;: choisir sa cible, sa recette, son prix et l’expérience client, puis tenir face à un géant à 1,99 €.</div></div><a href="../jeux/mercatique/l-offre.html" target="_blank" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jouer</a></div>
   <div class="chapter-grid">
 
     <div class="chapter-card">
@@ -581,7 +597,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">Adapter l'offre à des groupes de clients</div>
           </div>
         </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch01-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/le-bon-segment.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch01-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/le-bon-segment.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -592,7 +608,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">Les composantes de l'offre</div>
           </div>
         </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch02-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/le-vendeur-muet.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch02-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/le-vendeur-muet.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -603,7 +619,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">La personnalisation de l'offre</div>
           </div>
         </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch03-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/la-gamme-parfaite.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch03-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/la-gamme-parfaite.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -614,7 +630,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">L'expérience de consommation</div>
           </div>
         </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch04-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/l-experience.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch04-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/l-experience.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -625,7 +641,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">La diversité des politiques de prix</div>
           </div>
         </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch05-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/le-prix-qui-bouge.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch05-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/le-prix-qui-bouge.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -636,7 +652,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">La fixation du prix selon une logique rationnelle</div>
           </div>
         </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch06-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/l-elastique.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch06-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/l-elastique.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -647,7 +663,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">Les modèles de gratuité</div>
           </div>
         </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch07-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/si-c-est-gratuit.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch07-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/si-c-est-gratuit.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -664,7 +680,7 @@ footer summary:hover{color:var(--level-neon);}
         <h2 class="theme-title">La distribution de l'offre</h2>
       </div>
     </div></div>
-    <div class="theme-game"><div class="tg-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 5.6 8.2l-1.3 3.4a3 3 0 0 1-5 .9L20 21h-8l-2.3 2.5a3 3 0 0 1-5-.9l-1.3-3.4A6 6 0 0 1 9 11z"/><path d="M10 14.5v4M8 16.5h4"/></g><circle cx="21" cy="15.5" r="1.3" fill="currentColor"/><circle cx="23.5" cy="18" r="1.3" fill="currentColor"/></svg></div><div class="tg-txt"><div class="tg-k">Jeu du thème</div><div class="tg-t">La distribution</div><div class="tg-d">Boutique, épiceries, supermarchés, applis&nbsp;: choisir ses canaux, négocier avec une centrale, livrer au froid et relier le tout.</div></div><a href="../jeux/mercatique/la-distribution.html" target="_blank" class="status-ready"><span class="type-dot type-jeu"></span>Jouer</a></div>
+    <div class="theme-game"><div class="tg-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 5.6 8.2l-1.3 3.4a3 3 0 0 1-5 .9L20 21h-8l-2.3 2.5a3 3 0 0 1-5-.9l-1.3-3.4A6 6 0 0 1 9 11z"/><path d="M10 14.5v4M8 16.5h4"/></g><circle cx="21" cy="15.5" r="1.3" fill="currentColor"/><circle cx="23.5" cy="18" r="1.3" fill="currentColor"/></svg></div><div class="tg-txt"><div class="tg-k">Jeu du thème</div><div class="tg-t">La distribution</div><div class="tg-d">Boutique, épiceries, supermarchés, applis&nbsp;: choisir ses canaux, négocier avec une centrale, livrer au froid et relier le tout.</div></div><a href="../jeux/mercatique/la-distribution.html" target="_blank" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jouer</a></div>
   <div class="chapter-grid">
 
     <div class="chapter-card">
@@ -674,7 +690,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">Les stratégies de distribution de l'offre</div>
           </div>
         </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch08-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/le-bon-canal.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch08-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/le-bon-canal.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -685,7 +701,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">Les relations producteurs-distributeurs</div>
           </div>
         </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch09-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/le-rayon.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch09-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/le-rayon.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -696,7 +712,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">La prise en compte du choix des consommateurs par la distribution</div>
           </div>
         </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch10-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/online-offline.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch10-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/online-offline.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -707,7 +723,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">La digitalisation des unités commerciales</div>
           </div>
         </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch11-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/magasin-connecte.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch11-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/magasin-connecte.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -724,7 +740,7 @@ footer summary:hover{color:var(--level-neon);}
         <h2 class="theme-title">La communication de l'offre</h2>
       </div>
     </div></div>
-    <div class="theme-game"><div class="tg-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 5.6 8.2l-1.3 3.4a3 3 0 0 1-5 .9L20 21h-8l-2.3 2.5a3 3 0 0 1-5-.9l-1.3-3.4A6 6 0 0 1 9 11z"/><path d="M10 14.5v4M8 16.5h4"/></g><circle cx="21" cy="15.5" r="1.3" fill="currentColor"/><circle cx="23.5" cy="18" r="1.3" fill="currentColor"/></svg></div><div class="tg-txt"><div class="tg-k">Jeu du thème</div><div class="tg-t">La communication</div><div class="tg-d">20 000 € pour faire connaître Pulpe à Rennes&nbsp;: objectif, message, médias payés, propres et gagnés, influenceurs, indicateurs, et un bad buzz.</div></div><a href="../jeux/mercatique/la-communication.html" target="_blank" class="status-ready"><span class="type-dot type-jeu"></span>Jouer</a></div>
+    <div class="theme-game"><div class="tg-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 5.6 8.2l-1.3 3.4a3 3 0 0 1-5 .9L20 21h-8l-2.3 2.5a3 3 0 0 1-5-.9l-1.3-3.4A6 6 0 0 1 9 11z"/><path d="M10 14.5v4M8 16.5h4"/></g><circle cx="21" cy="15.5" r="1.3" fill="currentColor"/><circle cx="23.5" cy="18" r="1.3" fill="currentColor"/></svg></div><div class="tg-txt"><div class="tg-k">Jeu du thème</div><div class="tg-t">La communication</div><div class="tg-d">20 000 € pour faire connaître Pulpe à Rennes&nbsp;: objectif, message, médias payés, propres et gagnés, influenceurs, indicateurs, et un bad buzz.</div></div><a href="../jeux/mercatique/la-communication.html" target="_blank" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jouer</a></div>
   <div class="chapter-grid">
 
     <div class="chapter-card">
@@ -734,7 +750,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">La valorisation de l'offre par la communication</div>
           </div>
         </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch12-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/la-copie-strategie.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch12-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/la-copie-strategie.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -745,7 +761,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">La diversité des formes de communication</div>
           </div>
         </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch13-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/media-hors-media.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch13-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/media-hors-media.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -756,7 +772,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">Les stratégies de fidélisation au service de la relation client</div>
           </div>
         </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch14-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/client-pour-la-vie.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch14-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/client-pour-la-vie.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -767,7 +783,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">La communication numérique et participative</div>
           </div>
         </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch15-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/community-manager.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch15-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/community-manager.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
@@ -778,7 +794,7 @@ footer summary:hover{color:var(--level-neon);}
           <div class="chapter-name">La communication virale</div>
           </div>
         </div>
-      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch16-fiche.pdf" target="_blank" class="status-ready"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/effet-viral.html" class="status-ready"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
+      <div class="chapter-links"><div class="links-row"><a href="../ressources/mercatique/mercatique-ch16-fiche.pdf" target="_blank" class="status-ready btn-fiche"><span class="type-dot type-fiche"></span>Fiche</a><a href="../jeux/mercatique/effet-viral.html" class="status-ready btn-jeu"><span class="type-dot type-jeu"></span>Jeu</a></div></div>
       <div class="corner-br"></div>
     </div>
 
