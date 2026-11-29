@@ -1,0 +1,160 @@
+/* ==========================================================================
+   PROF 4.0 — habillage commun des simulations, bacs blancs et QCM
+   Reprend l'ADN du site : fond « void » sombre, grille hexagonale, néons,
+   panneaux à coins coupés, Orbitron / Rajdhani / Inter.
+   Chargé APRÈS le style propre à chaque page : il le surcharge.
+   ========================================================================== */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;
+  --void:#050806;--panel:#0a120c;--panel2:#0d1710;--metal:#EEF3EC;
+  --bg:var(--void);--paper:var(--panel);--ink:var(--metal);--soft:#8FA597;--line:#1c3a27;
+  --chip:#0f1d14;--blue:#35C8FF;
+  --red:#FF5C72;--redbg:rgba(255,92,114,.10);--ok:#5BF29A;--okbg:rgba(91,242,154,.09);
+  --gold:#FFC64F;--goldbg:rgba(255,198,79,.10);
+  --acc:#7CFF3D;--band:var(--acc)}
+/* une teinte néon par matière, comme sur les pages du site */
+body[data-m=eco],body[data-e=eco1]{--acc:#4CD97B}
+body[data-m=droit],body[data-e=droit1]{--acc:#FF9D3D}
+body[data-m=msgn],body[data-e=msgn]{--acc:#8B7BFF}
+body[data-e=home]{--acc:#E8EEF5}
+body[data-e=de]{--acc:#FF9D3D}
+body.qcm{--acc:#FFC64F}
+body{--glow:color-mix(in srgb,var(--acc) 45%,transparent);--accbg:color-mix(in srgb,var(--acc) 11%,transparent)}
+
+/* ---------- fond ---------- */
+body{font-family:'Inter',system-ui,sans-serif;font-size:16.5px;background-color:var(--void);color:var(--ink);
+  background-image:
+    radial-gradient(ellipse 900px 520px at 12% 8%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 62%),
+    radial-gradient(ellipse 900px 640px at 92% 78%,color-mix(in srgb,var(--acc) 10%,transparent),transparent 66%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='96' viewBox='0 0 84 96'%3E%3Cpath d='M42 0L84 24V72L42 96L0 72V24Z' fill='none' stroke='%237CFF3D' stroke-opacity='.07' stroke-width='1'/%3E%3C/svg%3E");
+  background-attachment:fixed;background-size:auto,auto,84px 96px;transition:background-color .3s}
+::selection{background:var(--acc);color:#04160a}
+a{color:var(--acc)}
+
+/* ---------- bandeau ---------- */
+header{background:linear-gradient(180deg,rgba(5,8,6,.55),rgba(5,8,6,0))!important;color:var(--ink);
+  border-bottom:1px solid var(--line);padding:clamp(22px,3.4vw,38px) max(5vw,16px) clamp(22px,3vw,32px);position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--acc) 30%,var(--acc) 70%,transparent);opacity:.55}
+header small{font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:13px;
+  color:var(--acc);opacity:1;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+header small::before{content:"";width:14px;height:16px;flex:none;background:var(--acc);box-shadow:0 0 10px var(--glow);
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+h1{font-family:'Orbitron',sans-serif;font-weight:800;font-style:italic;letter-spacing:.5px;
+  font-size:clamp(24px,4.2vw,40px);line-height:1.12;color:var(--ink);text-shadow:0 0 22px rgba(238,243,236,.18)}
+h1 .g{color:var(--acc);text-shadow:0 0 18px var(--glow),0 0 40px var(--glow)}
+main{margin-top:26px}
+
+/* ---------- boutons ---------- */
+button{border-radius:0}
+.sitelink,.back,header .ghost,.ghost{font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:14px;
+  background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));border-radius:0;transition:border-color .2s,color .2s,box-shadow .2s}
+.sitelink:hover,.back:hover,.ghost:hover{border-color:var(--acc);color:var(--acc);background:transparent;box-shadow:0 0 14px -2px var(--glow)}
+.light,.primary,.check,.card button{font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;font-size:15px;
+  background:var(--acc);color:#04160a;border:0;padding:11px 26px;border-radius:0;
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);box-shadow:0 0 22px var(--glow);transition:transform .15s,filter .15s}
+.light:hover,.primary:hover,.check:hover,.card button:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.check{background:var(--acc)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* ---------- panneaux ---------- */
+.sheet{position:relative;border-radius:0;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(0,0,0,.9);
+  background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 7%,var(--panel)) 0%,var(--panel) 55%)}
+.sheet::before,.sheet::after{content:"";position:absolute;width:24px;height:24px;pointer-events:none}
+.sheet::before{top:-1px;left:-1px;border-top:2px solid var(--acc);border-left:2px solid var(--acc)}
+.sheet::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--acc);border-right:2px solid var(--acc)}
+h2{font-family:'Orbitron',sans-serif;font-weight:700;font-size:clamp(19px,2.4vw,23px);letter-spacing:.3px;color:var(--ink)}
+h3{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:20px;letter-spacing:.5px}
+.tag,.chiplab{font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:12.5px;
+  color:var(--acc);background:var(--accbg);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:0;padding:3px 10px}
+.hint,.src,.pts{color:var(--soft)}
+
+/* sélecteurs (matières, niveaux) */
+.tab,.seg button{font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:14px;
+  background:var(--chip);color:var(--soft);border:1px solid var(--line);border-radius:0;min-height:40px;
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:color .2s,border-color .2s}
+.tab:hover,.seg button:hover{color:var(--ink);border-color:var(--acc)}
+.tab[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--acc);color:#04160a;border-color:var(--acc);box-shadow:0 0 16px var(--glow)}
+
+/* thèmes et chapitres */
+.th,.theme{border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:0;background:rgba(5,8,6,.35)}
+.th .n{font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--acc)}
+.th b{font-family:'Rajdhani',sans-serif;font-size:19px;font-weight:700}
+.chap{border-radius:0}
+button.chap{background:var(--chip);color:var(--ink);border:1px solid transparent;transition:border-color .2s,background .2s}
+button.chap:hover{outline:0;border-color:var(--acc);background:var(--accbg)}
+button.chap span{color:var(--soft);font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:.5px}
+.chap.all{color:var(--acc);border:1px dashed color-mix(in srgb,var(--acc) 50%,transparent);background:transparent}
+
+/* tableaux, documents */
+table{background:transparent}
+th,td{border-color:var(--line)}
+thead th{background:#0f1d14;color:var(--ink);font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.4px}
+blockquote{background:var(--accbg);border-left:3px solid var(--acc);border-radius:0}
+.annexe{background:rgba(5,8,6,.45);border:1px solid var(--line);border-radius:0}
+.annexe h4{font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.5px;color:var(--acc);font-size:17px}
+.dossier{font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--acc);border-bottom-color:var(--line)}
+.formula{background:#0f1d14;color:var(--acc);border-radius:0}
+
+/* champs de réponse */
+select,input[type=text],textarea{background:#060c08;color:var(--ink);border:1px solid var(--line);border-radius:0;transition:border-color .2s,box-shadow .2s}
+select:focus,input[type=text]:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 0 16px -4px var(--glow);outline:0}
+select option{background:#0a120c;color:var(--ink)}
+textarea::placeholder,input::placeholder{color:#5d7466}
+input[type=checkbox],input[type=radio],.opt input{accent-color:var(--acc)}
+
+/* propositions (QCM des simulations et QCM) */
+.opt{border-radius:0;border:1px solid var(--line);background:var(--panel2);color:var(--ink);transition:border-color .15s,background .15s}
+.opt:hover:not([disabled]){border-color:var(--acc);background:var(--accbg)}
+.opt .l{border-radius:0;background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border:0;color:var(--acc);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);width:30px;height:32px}
+.opt.good,.opt.right{border-color:var(--ok);background:var(--okbg);box-shadow:inset 3px 0 0 var(--ok)}
+.opt.bad,.opt.wrong{border-color:var(--red);background:var(--redbg);box-shadow:inset 3px 0 0 var(--red)}
+.opt.right .l{background:var(--ok);color:#04160a;border-color:var(--ok)}.opt.wrong .l{background:var(--red);color:#1a0006;border-color:var(--red)}
+select.good,input.good{border-color:var(--ok)}select.bad,input.bad{border-color:var(--red)}
+
+/* correction */
+.pen{font-family:'Rajdhani',sans-serif;font-weight:700;font-style:italic;font-size:20px;letter-spacing:.3px}
+.expl,.err,.partial{border-radius:0}
+.corr{border:1px solid color-mix(in srgb,var(--red) 70%,transparent);border-radius:0;background:rgba(255,92,114,.04);box-shadow:0 0 22px -10px var(--red)}
+.corr h4{font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.mine{background:#060c08;border:1px solid var(--line);border-radius:0}
+.bareme{border-top-color:var(--line)}
+.bareme h5,.niv h5{font-family:'Rajdhani',sans-serif;letter-spacing:1.5px}
+.kw span{border-radius:0;font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.4px}
+.qscore{font-family:'Orbitron',sans-serif;font-size:18px;font-weight:700;color:var(--acc);text-shadow:0 0 12px var(--glow)}
+.fb{border-radius:0;border:1px solid transparent}
+.fb.ok{border-color:color-mix(in srgb,var(--ok) 45%,transparent)}.fb.ko{border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+.fb b{font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:18px;margin-bottom:4px}
+.score{font-family:'Orbitron',sans-serif;font-weight:800;color:var(--acc);text-shadow:0 0 18px var(--glow)}
+#total.score{font-size:24px}
+.bar .score{margin-right:12px}
+
+/* barre de note / barre de lancement */
+.bar{background:rgba(5,8,6,.92);border-top:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));backdrop-filter:blur(8px)}
+.clock{font-family:'Orbitron',sans-serif;font-weight:700;letter-spacing:1px}
+.clock.low{color:var(--red);text-shadow:0 0 12px var(--red)}
+.startbar{background:rgba(5,8,6,.94);border-top:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));border-radius:0;backdrop-filter:blur(8px)}
+.prog{background:#0f1d14;border-radius:0;height:6px}.prog i{background:var(--acc);box-shadow:0 0 12px var(--glow)}
+.meta{font-family:'Rajdhani',sans-serif;letter-spacing:.6px}
+.qtext{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:23px;line-height:1.3}
+.bd div{border-bottom-color:var(--line)}
+
+/* cartes des bacs blancs */
+.card{border:1px solid var(--line);border-radius:0;background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 9%,var(--panel2)),var(--panel));
+  clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--acc);transform:translateY(-3px)}
+.card .ep{font-family:'Rajdhani',sans-serif;letter-spacing:1.5px;color:var(--acc)}
+.card b{font-family:'Rajdhani',sans-serif;font-size:21px}
+.grp{font-family:'Orbitron',sans-serif;font-weight:700;font-size:18px;letter-spacing:.5px}
+
+/* graphiques des documents */
+.chart .tx{font-family:'Inter',sans-serif}.chart .lg,.chart .tl{font-family:'Inter',sans-serif}
+
+footer{color:var(--soft)}
+#home a{color:var(--acc)!important}
+
+/* impression : on revient au papier blanc */
+@media print{body{background:#fff!important;color:#000}.sheet,.annexe,.card{background:#fff!important;border-color:#bbb}
+  .sheet::before,.sheet::after,header::after{display:none}h1,h2{color:#000;text-shadow:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.niv td,.niv th{white-space:normal}
+.score small{font-family:'Rajdhani',sans-serif;letter-spacing:.5px;text-shadow:none}
