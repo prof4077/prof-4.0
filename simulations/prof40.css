@@ -18,6 +18,8 @@ body[data-m=msgn],body[data-e=msgn]{--acc:#8B7BFF}
 body[data-e=home]{--acc:#E8EEF5}
 body[data-e=de]{--acc:#FF9D3D}
 body.qcm{--acc:#FFC64F}
+body.qcm[data-m=eco]{--acc:#4CD97B}body.qcm[data-m=droit]{--acc:#FF9D3D}body.qcm[data-m=mgt]{--acc:#8B6BFF}
+body.qcm[data-m=sdgn]{--acc:#5B8FFF}body.qcm[data-m=msgn]{--acc:#7C6FFF}
 body{--glow:color-mix(in srgb,var(--acc) 45%,transparent);--accbg:color-mix(in srgb,var(--acc) 11%,transparent)}
 
 /* ---------- fond ---------- */
@@ -196,3 +198,4 @@ header,main,footer,.bar{position:relative;z-index:2}
 @keyframes p4flick{0%,100%{opacity:.45}47%{opacity:.45}48%{opacity:.05}50%{opacity:.8}52%{opacity:.3}}
 @media (prefers-reduced-motion:reduce){.p4side *{animation:none!important}.p4side .pulse,.p4side .parts{display:none}}
 @media print{.p4side{display:none!important}}
+h1.long{font-size:clamp(20px,2.7vw,30px)}

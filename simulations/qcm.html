@@ -133,6 +133,7 @@ function renderHome(){
   $("lvSeg").innerHTML=[["1","Première"],["T","Terminale"]].map(([v,t])=>`<button aria-pressed="${sel.lv===v}" data-v="${v}">${t}</button>`).join("");
   $("lvSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.lv=b.dataset.v;const ms=mats(sel.lv);if(!ms.includes(sel.m))sel.m=ms[0];picked.clear();renderHome()});
   const ms=mats(sel.lv);if(!ms.includes(sel.m))sel.m=ms[0];
+  document.body.dataset.m=sel.m;
   $("mSeg").innerHTML=ms.map(m=>`<button aria-pressed="${sel.m===m}" data-v="${m}">${MAT[m]}</button>`).join("");
   $("mSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.m=b.dataset.v;picked.clear();renderHome()});
   const list=CH.filter(c=>c.lv===sel.lv&&c.m===sel.m);const themes=[...new Set(list.map(c=>c.thT))];
@@ -158,7 +159,7 @@ function draw(keys,n){
   while(items.length<n&&added){added=false;for(const p of per){if(items.length>=n)break;if(p.length){items.push(p.shift());added=true}}}
   return shuffle(items).map(({c,i})=>{const q=c.q[i];const opts=shuffle([0,1,2,3].filter(j=>q[1+j]!==undefined));return {c,i,q,opts,ans:null}});
 }
-function start(keys,n,label,fixed){
+function start(keys,n,label,fixed){document.body.dataset.m=(byKey[keys[0]]&&byKey[keys[0]].m)||sel.m;
   const items=fixed||draw(keys,n);
   run={keys,label,items,pos:0,ok:0,n:items.length};
   $("home").classList.add("hidden");$("result").classList.add("hidden");$("quiz").classList.remove("hidden");

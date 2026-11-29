@@ -34,6 +34,7 @@
     el.innerHTML=svg+'<div class="parts">'+parts+'</div>'+lab;
     return el;
   }
-  function mount(){document.body.appendChild(side(false));document.body.appendChild(side(true))}
+  function fit(){var h=document.querySelector('header h1');if(!h)return;var t=function(){h.classList.toggle('long',h.textContent.length>55)};t();new MutationObserver(t).observe(h,{childList:true,characterData:true,subtree:true})}
+  function mount(){document.body.appendChild(side(false));document.body.appendChild(side(true));fit()}
   if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
 })();
