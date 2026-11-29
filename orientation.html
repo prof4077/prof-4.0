@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"/>
-<title>PROF 4.0 — Orientation post-bac</title>
+<title>PROF 4.0 — Orientation</title>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&amp;family=Rajdhani:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
@@ -94,9 +94,9 @@ h1.title .w{text-shadow:0 0 18px rgba(238,243,236,.35);}
 .sec-title{font-family:'Orbitron',sans-serif;font-weight:800;font-size:clamp(28px,4vw,42px);text-transform:uppercase;margin-top:10px;}
 .sec-sub{color:var(--muted);max-width:560px;margin-top:14px;line-height:1.6;font-size:15px;}
 
-.subject-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative;z-index:2;}
-.subject-card{background:var(--bg-panel);border:1px solid var(--line);padding:30px 22px;position:relative;overflow:hidden;
-  clip-path:polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+.subject-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;position:relative;z-index:2;max-width:640px;margin:0 auto;}
+.subject-card{background:var(--bg-panel);border:1px solid var(--line);padding:42px 30px;position:relative;overflow:hidden;
+  clip-path:polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px);
   transition:border-color .25s, transform .25s, box-shadow .25s;display:block;}
 .subject-card::before{content:'';position:absolute;top:0;left:-35%;width:20%;height:100%;
   background:linear-gradient(120deg, transparent, color-mix(in srgb, var(--subj) 25%, transparent), transparent);
@@ -104,12 +104,13 @@ h1.title .w{text-shadow:0 0 18px rgba(238,243,236,.35);}
 .subject-card:hover::before{left:135%;}
 .subject-card:hover{border-color:var(--subj);transform:translateY(-4px);
   box-shadow:0 10px 32px -10px color-mix(in srgb, var(--subj) 55%, transparent);}
-.subject-icon{width:50px;height:50px;display:flex;align-items:center;justify-content:center;background:var(--bg-panel-2);
-  border:1px solid var(--subj);margin-bottom:18px;clip-path:polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);}
-.subject-icon svg{width:24px;height:24px;stroke:var(--subj);fill:none;}
-.subject-name{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;margin:8px 0 10px;transition:color .2s;}
+.subject-icon{width:66px;height:66px;display:flex;align-items:center;justify-content:center;background:var(--bg-panel-2);
+  border:1.5px solid var(--subj);margin-bottom:24px;clip-path:polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  box-shadow:0 0 20px color-mix(in srgb, var(--subj) 40%, transparent);}
+.subject-icon svg{width:36px;height:36px;stroke:var(--subj);fill:none;}
+.subject-name{font-family:'Rajdhani',sans-serif;font-size:24px;font-weight:700;margin:8px 0 12px;transition:color .2s;}
 .subject-card:hover .subject-name{color:var(--subj);}
-.subject-desc{font-size:13.5px;color:var(--muted);line-height:1.55;}
+.subject-desc{font-size:15px;color:var(--muted);line-height:1.6;}
 
 .chapter-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;position:relative;z-index:2;}
 .chapter-card{background:var(--bg-panel);border:1px solid var(--line);padding:24px 26px;display:flex;
@@ -276,68 +277,6 @@ footer summary:hover{color:var(--level-neon);}
   padding:11px 20px;position:relative;z-index:3;text-align:center;}
 .build-banner svg{width:17px;height:17px;stroke:#FFB020;fill:none;flex-shrink:0;}
 .build-banner span{font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600;letter-spacing:.3px;color:#FFB020;}
-.orient-grid{grid-template-columns:repeat(3,1fr);}
-@media (max-width:980px){.orient-grid{grid-template-columns:repeat(2,1fr);}}
-@media (max-width:760px){.orient-grid{grid-template-columns:1fr;}}
-.info-block{position:relative;z-index:2;max-width:1000px;margin:0 auto 34px;padding:30px 30px 34px;
-  background:radial-gradient(120% 140% at 0% 0%, rgba(255,198,79,.16), transparent 60%), linear-gradient(160deg, rgba(15,22,14,.95), rgba(6,10,7,.97));
-  border:1px solid rgba(255,198,79,.55);border-left:4px solid #FFC64F;
-  clip-path:polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
-  box-shadow:0 0 30px -10px rgba(255,198,79,.45);}
-.info-list{display:flex;flex-direction:column;gap:14px;}
-.info-row{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:20px;padding:20px 24px;text-align:left;
-  background:linear-gradient(90deg, rgba(255,198,79,.10), rgba(255,198,79,.02) 70%);border:1px solid rgba(255,198,79,.30);
-  transition:border-color .2s, background .2s, transform .15s;}
-.info-row:hover{border-color:#FFC64F;background:linear-gradient(90deg, rgba(255,198,79,.20), rgba(255,198,79,.05) 70%);transform:translateX(4px);}
-.info-row-num{font-family:'Orbitron',sans-serif;font-weight:900;font-size:22px;color:#FFC64F;min-width:38px;}
-.info-row-ico{width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--bg-panel-2);
-  border:1.5px solid #FFC64F;clip-path:polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);}
-.info-row-ico svg{width:26px;height:26px;stroke:#FFC64F;fill:none;}
-.info-row-txt{display:flex;flex-direction:column;gap:4px;}
-.info-row-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:20px;color:var(--white-metal);}
-.info-row-desc{font-size:14px;color:var(--muted);line-height:1.45;}
-.info-row-btn{display:inline-flex;align-items:center;gap:8px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:13px;letter-spacing:1px;
-  text-transform:uppercase;color:#04160a;background:#FFC64F;padding:9px 16px;}
-.info-row-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;}
-.info-head{display:flex;gap:20px;align-items:center;margin-bottom:24px;text-align:left;}
-.info-kicker{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:2.5px;text-transform:uppercase;color:#FFC64F;}
-.info-title{font-family:'Orbitron',sans-serif;font-weight:800;font-size:clamp(19px,2.4vw,24px);margin-top:4px;}
-.info-sub{color:var(--muted);font-size:14px;line-height:1.55;margin-top:6px;}
-@media (max-width:560px){.info-block{padding:22px 16px 24px;}.info-head{align-items:flex-start;}
-  .info-row{grid-template-columns:auto 1fr;padding:16px;gap:12px 14px;}.info-row-ico{display:none;}
-  .info-row-btn{grid-column:1 / -1;justify-self:start;}}
-.fil-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
-.fil-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px;padding:24px 24px 26px;text-align:left;
-  background:linear-gradient(150deg, rgba(255,198,79,.16) 0%, rgba(255,198,79,.04) 100%);border:1px solid rgba(255,198,79,.28);transition:border-color .2s, transform .2s;}
-.fil-card::before{content:'';position:absolute;inset:0;pointer-events:none;
-  background-image:repeating-linear-gradient(135deg, rgba(255,198,79,.22) 0 1.5px, transparent 1.5px 8px);
-  -webkit-mask-image:linear-gradient(90deg, transparent 35%, black 100%);mask-image:linear-gradient(90deg, transparent 35%, black 100%);}
-.fil-card::after{content:'';position:absolute;top:0;left:0;width:24px;height:24px;border-top:2px solid #FFC64F;border-left:2px solid #FFC64F;}
-.fil-corner{position:absolute;bottom:0;right:0;width:24px;height:24px;border-bottom:2px solid #FFC64F;border-right:2px solid #FFC64F;}
-.fil-card:hover{border-color:#FFC64F;transform:translateY(-4px);}
-.fil-card > *:not(.fil-corner){position:relative;z-index:1;}
-.fil-top{display:flex;align-items:center;gap:16px;}
-.fil-num-wrap{position:relative;width:44px;height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
-.fil-num-wrap svg{position:absolute;inset:0;width:100%;height:100%;}
-.fil-num-wrap span{position:relative;font-family:'Orbitron',sans-serif;font-size:14px;color:#FFC64F;}
-.fil-name{font-family:'Orbitron',sans-serif;font-weight:800;font-size:21px;color:var(--white-metal);}
-.fil-full{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:13.5px;color:#FFC64F;letter-spacing:.3px;margin-top:2px;}
-.fil-desc{font-size:14px;color:var(--muted);line-height:1.5;flex:1;}
-.fil-meta{display:flex;gap:8px;flex-wrap:wrap;}
-.fil-chip{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:#FFC64F;
-  border:1px solid rgba(255,198,79,.45);background:rgba(255,198,79,.08);padding:4px 11px;border-radius:20px;}
-.fil-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:12px;
-  letter-spacing:1px;text-transform:uppercase;color:#04160a;background:#FFC64F;padding:7px 16px 7px 12px;}
-.fil-links{display:flex;gap:10px;flex-wrap:wrap;}
-.fil-dot-video{background:#FF3B3B !important;box-shadow:0 0 0 2px #04160a, 0 0 8px 1px #FF3B3B !important;}
-.fil-dot{width:11px;height:11px;border-radius:50%;background:#2F5FFF;box-shadow:0 0 0 2px #04160a, 0 0 8px 1px #2F5FFF;}
-@media (max-width:980px){.fil-grid{grid-template-columns:repeat(2,1fr);}}
-@media (max-width:620px){.fil-grid{grid-template-columns:1fr;}}
-.info-video{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:14px;margin:0 0 22px;}
-.yt-cta.sp-cta{border-color:#9B4FFF;background:radial-gradient(circle at 30% 30%, rgba(155,79,255,.2), transparent 70%);box-shadow:0 0 20px rgba(155,79,255,.35);}
-.yt-cta.sp-cta:hover{box-shadow:0 0 32px rgba(155,79,255,.55);}
-.sp-cta .yt-cta-icon{background:#9B4FFF;}
-@media (max-width:560px){.info-video{justify-content:center;}.info-video .yt-cta{padding:12px 18px;}.info-video .yt-cta-text{font-size:12.5px;}}
 
 
 /* ===== PROF 4.0 — PORTAILS NÉON VECTEUR / 2026 ===== */
@@ -404,6 +343,89 @@ footer summary:hover{color:var(--level-neon);}
 .portal-hud .hud-illustration svg{display:block;width:100%;height:100%;overflow:hidden}
 .portal-hud .hud-illustration .art-label{fill:currentColor;stroke:none;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;letter-spacing:2px}
 @media(max-width:660px){.portal-card .portal-art{height:135px;min-height:135px;margin:0 14px}.portal-card .portal-copy{min-height:0}}
+
+/* Vignettes de matières élargies pour réduire les marges latérales */
+section{max-width:1600px}
+.subject-grid.portal-grid{
+  width:100%;
+  max-width:none;
+  margin-inline:0;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;
+}
+@media(max-width:660px){
+  .subject-grid.portal-grid{width:100%;max-width:520px;margin-inline:auto;grid-template-columns:1fr;gap:18px}
+}
+
+/* Cartes larges : illustration et texte composés côte à côte */
+.subject-card.portal-card{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:68px minmax(0,1fr) auto;
+  align-items:stretch;
+  min-height:345px;
+}
+.portal-card .portal-top{grid-column:1/-1;grid-row:1}
+.portal-card .portal-art{
+  grid-column:1;grid-row:2/4;
+  min-width:0;min-height:0;height:auto;
+  margin:4px 8px 18px 18px;
+  display:grid;place-items:center;
+}
+.portal-card .portal-art svg{
+  display:block;width:100%;max-width:380px;height:auto;max-height:220px;
+  aspect-ratio:320/170;object-fit:contain;
+}
+.portal-card .portal-copy{
+  grid-column:2;grid-row:2;
+  min-width:0;min-height:0;margin:0;
+  align-self:center;padding:16px 22px 8px;
+}
+.portal-card .subject-name{font-size:clamp(21px,1.65vw,25px);line-height:1.08;margin:0 0 10px;overflow-wrap:anywhere}
+.portal-card .subject-desc{min-height:0}
+.portal-card .portal-cta{grid-column:2;grid-row:3;align-self:end;margin:8px 22px 18px}
+@media(max-width:900px){
+  .subject-card.portal-card{display:flex;flex-direction:column;min-height:345px}
+  .portal-card .portal-top{grid-column:auto;grid-row:auto}
+  .portal-card .portal-art{grid-column:auto;grid-row:auto;height:146px;min-height:146px;margin:0 18px;display:flex}
+  .portal-card .portal-art svg{width:100%;height:100%;max-width:340px;max-height:none;aspect-ratio:auto}
+  .portal-card .portal-copy{grid-column:auto;grid-row:auto;align-self:auto;margin-top:auto;padding:10px 22px 12px;min-height:105px}
+  .portal-card .portal-cta{grid-column:auto;grid-row:auto;align-self:auto;margin:8px 22px 18px}
+}
+@media(max-width:660px){
+  .portal-card .portal-art{height:135px;min-height:135px;margin:0 14px}
+  .portal-card .portal-copy{min-height:0}
+}
+
+/* Allègement mobile : effets lourds coupés sur petits écrans */
+@media (max-width:900px),(hover:none){
+  .bg-field{animation:none;opacity:.4;}
+  header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,8,6,.97);}
+  .crack{animation:none;filter:none;}
+  .brand-hex{animation:none;box-shadow:0 0 14px var(--level-glow);}
+  .portal-card .portal-art svg,.portal-art .trace{filter:none;}
+  .portal-card,.portal-card .portal-art{transition:none;}
+}
+
+/* Accès aux simulations d'études de cas */
+.sim-cta{border-color:#FF8A1F !important;background:radial-gradient(circle at 30% 30%, rgba(255,138,31,.18), transparent 70%) !important;box-shadow:0 0 20px rgba(255,138,31,.35) !important;}
+.sim-cta:hover{box-shadow:0 0 32px rgba(255,138,31,.55) !important;}
+.sim-cta .yt-cta-icon{background:#FF8A1F !important;}
+.sim-cta .yt-cta-icon svg{fill:none !important;stroke:#04160a;stroke-width:2.4;}
+.bac-cta{border-color:#E8EEF5 !important;background:radial-gradient(circle at 30% 30%, rgba(232,238,245,.16), transparent 70%) !important;box-shadow:0 0 18px rgba(232,238,245,.45), inset 0 0 10px rgba(232,238,245,.12) !important;}
+.bac-cta:hover{box-shadow:0 0 32px rgba(232,238,245,.7), inset 0 0 12px rgba(232,238,245,.2) !important;}
+.bac-cta .yt-cta-icon{background:#E8EEF5 !important;box-shadow:0 0 12px rgba(232,238,245,.8);}
+.bac-cta .yt-cta-icon svg{fill:none !important;stroke:#04160a;stroke-width:2.4;}
+.cta-pair{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
+
+.yt-cta.sp-cta{border-color:#9B4FFF;background:radial-gradient(circle at 30% 30%, rgba(155,79,255,.2), transparent 70%);box-shadow:0 0 20px rgba(155,79,255,.35);}
+.yt-cta.sp-cta:hover{box-shadow:0 0 32px rgba(155,79,255,.55);}
+.sp-cta .yt-cta-icon{background:#9B4FFF;}
+.sp-cta .yt-cta-icon svg{fill:none;stroke:#04160a;stroke-width:2.4;}
+.portal-card.soon{cursor:default;filter:saturate(.55);opacity:.78}
+.portal-card.soon:hover{transform:none}
+.portal-card.soon .portal-cta{border-style:dashed}
+.portal-card .portal-tag{font-family:'Orbitron',sans-serif;font-weight:800;font-size:10.5px;letter-spacing:2px;color:var(--portal);margin-bottom:6px;display:block}
 </style>
 </head>
 <body>
@@ -422,159 +444,33 @@ footer summary:hover{color:var(--level-neon);}
 <svg stroke-width="2" viewbox="0 0 24 24"><path d="M12 9v4M12 16.5h.01"></path><path d="M10.3 3.9L2.5 18a1.8 1.8 0 001.55 2.7h15.9a1.8 1.8 0 001.55-2.7L13.7 3.9a1.8 1.8 0 00-3.4 0z"></path></svg>
 <span>Site en construction — de nouveaux contenus (fiches, vidéos, podcasts, jeux) sont ajoutés au fur et à mesure.</span>
 </div>
-<section class="hud-hero" style="padding-top:60px;text-align:center;--subj:#FFC64F;">
+<section style="position:relative;">
 <svg class="crack-layer" preserveaspectratio="none" viewbox="0 0 1200 500">
 <path class="crack c1" d="M0,420 L110,370 L150,330 L250,350 L300,250 L390,270 L460,140 L540,170 L610,60"></path>
 <path class="crack c2" d="M1200,90 L1080,150 L1020,100 L940,190 L860,130 L760,270 L700,210 L610,340"></path>
 <path class="crack c3" d="M0,120 L90,150 L140,110 L210,160 L280,90"></path>
 </svg>
-<div class="particle-field"><div class="particle" style="left:4%;bottom:-10%;width:16px;height:18px;animation-delay:0s;animation-duration:11s;"></div><div class="particle" style="left:14%;bottom:0%;width:20px;height:23px;animation-delay:1.4s;animation-duration:14s;"></div><div class="particle" style="left:24%;bottom:-20%;width:14px;height:16px;animation-delay:3.1s;animation-duration:10s;"></div><div class="particle" style="left:34%;bottom:5%;width:22px;height:25px;animation-delay:0.6s;animation-duration:16s;"></div><div class="particle" style="left:46%;bottom:-15%;width:18px;height:21px;animation-delay:4.5s;animation-duration:12s;"></div><div class="particle" style="left:58%;bottom:0%;width:15px;height:17px;animation-delay:2.2s;animation-duration:15s;"></div><div class="particle" style="left:68%;bottom:-25%;width:24px;height:28px;animation-delay:5.6s;animation-duration:13s;"></div><div class="particle" style="left:80%;bottom:-5%;width:17px;height:20px;animation-delay:1.9s;animation-duration:17s;"></div><div class="particle" style="left:90%;bottom:0%;width:19px;height:22px;animation-delay:3.8s;animation-duration:11.5s;"></div></div>
-<div class="sec-num" style="text-align:center;">Après le bac</div>
-<div class="sec-title" style="margin-top:10px;">Orientation post-bac</div>
-<p class="sec-sub" style="margin:18px auto 30px;max-width:560px;">
-    Tout pour bien t’informer et construire ton projet après le bac STMG.
-    Les ressources arrivent très bientôt.
-  </p>
-<div style="display:flex;justify-content:center;margin-bottom:46px;">
-<div class="hud-badge" style="width:96px;height:96px;">
-<svg stroke-width="1.4" style="width:44px;height:44px;" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path><circle cx="12" cy="12" r=".8"></circle></svg>
+<div class="sec-head" style="text-align:center;">
+<div class="sec-num">Après le bac</div>
+<div class="sec-title">Orientation post-bac</div>
+<p class="sec-sub" style="margin-left:auto;margin-right:auto;">Tout pour t’informer, choisir et candidater après le bac STMG. Choisis une rubrique.</p>
 </div>
+<div class="yt-cta-wrap"><div class="cta-pair"><a class="yt-cta" href="https://youtu.be/gNsxS0jGF3Y" rel="noopener" target="_blank"><span class="yt-cta-icon"><svg viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span><span class="yt-cta-text">La vidéo qui résume l’essentiel</span></a><a class="yt-cta sp-cta" href="https://open.spotify.com/episode/4Xz6u5xuG8eOUhqFb7q3TS?si=Gbddq-uKQBiQ9mrm6nGFLQ" rel="noopener" target="_blank"><span class="yt-cta-icon"><svg viewbox="0 0 24 24"><path d="M4 15v-3a8 8 0 0116 0v3"></path><rect height="6" rx="1.5" width="4" x="3" y="14"></rect><rect height="6" rx="1.5" width="4" x="17" y="14"></rect></svg></span><span class="yt-cta-text">Écouter le podcast</span></a></div></div>
+<div class="subject-grid portal-grid">
+<a class="subject-card portal-card" href="orientation-infos.html" style="--subj:#FFC64F;"><div class="portal-top"><span class="portal-hex" title="Les infos essentielles"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5h.01"></path></svg></span><span class="portal-open">PROF 4.0 / ORIENTATION</span></div>
+<div class="portal-art"><svg aria-hidden="true" role="presentation" viewBox="0 0 320 170"><path class="floor" d="M20 146h280"/><rect class="mass" x="44" y="30" width="78" height="104" rx="4"/><rect class="ghost" x="70" y="22" width="78" height="104" rx="4"/><path class="stroke" d="M58 58h50M58 76h40M58 94h50M58 112h28"/><circle class="halo" cx="232" cy="80" r="44"/><path class="trace" d="M232 70v34"/><circle class="node" cx="232" cy="54" r="6"/><path class="stroke" d="M180 132l20-12M264 30l14-10"/></svg></div><div class="portal-copy"><span class="portal-tag">À LIRE EN PREMIER</span><div class="subject-name">Les infos essentielles</div><div class="subject-desc">5 infographies : le bac STMG, la spécialité de terminale, Parcoursup, les filières, les poursuites d’études.</div></div><div class="portal-cta"><span>Ouvrir les fiches</span><span aria-hidden="true">→</span></div></a>
+<a class="subject-card portal-card" href="orientation-formations.html" style="--subj:#FFC64F;"><div class="portal-top"><span class="portal-hex" title="Les formations après STMG"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5-10-5z"></path><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"></path></svg></span><span class="portal-open">PROF 4.0 / ORIENTATION</span></div>
+<div class="portal-art"><svg aria-hidden="true" role="presentation" viewBox="0 0 320 170"><path class="floor" d="M18 146h284"/><path class="trace" d="M40 128h56v-28h56V72h56V44h56"/><circle class="node" cx="96" cy="128" r="6"/><circle class="node" cx="152" cy="100" r="6"/><circle class="node" cx="208" cy="72" r="6"/><circle class="node" cx="264" cy="44" r="6"/><path class="mass" d="M240 24l24-12 24 12-24 12z"/><path class="stroke" d="M250 30v12c8 6 20 6 28 0V30"/><rect class="ghost" x="40" y="132" width="56" height="10"/><rect class="ghost" x="96" y="104" width="56" height="38"/><rect class="ghost" x="152" y="76" width="56" height="66"/></svg></div><div class="portal-copy"><span class="portal-tag">APRÈS LE BAC</span><div class="subject-name">Les formations après STMG</div><div class="subject-desc">BTS, BUT, licence, prépa ECT, école spécialisée : une fiche et une vidéo pour chaque voie.</div></div><div class="portal-cta"><span>Découvrir les formations</span><span aria-hidden="true">→</span></div></a>
+<a class="subject-card portal-card" href="parcoursup.html" style="--subj:#FFC64F;"><div class="portal-top"><span class="portal-hex" title="Parcoursup"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"></path><path d="M4 9h16M8 3v4M16 3v4"></path><path d="M8 13h3M8 16h6"></path></svg></span><span class="portal-open">PROF 4.0 / ORIENTATION</span></div>
+<div class="portal-art"><svg aria-hidden="true" role="presentation" viewBox="0 0 320 170"><path class="floor" d="M20 146h280"/><rect class="mass" x="40" y="28" width="150" height="112" rx="6"/><path class="stroke" d="M40 56h150M70 18v22M160 18v22"/><g class="stroke"><path d="M62 80h20M98 80h20M134 80h20M62 104h20M98 104h20"/></g><rect class="halo" x="132" y="96" width="26" height="20"/><circle class="halo" cx="244" cy="86" r="40"/><path class="trace" d="M244 60v28l18 12"/><circle class="node" cx="244" cy="88" r="5"/></svg></div><div class="portal-copy"><span class="portal-tag">SESSION 2027</span><div class="subject-name">Parcoursup</div><div class="subject-desc">Le calendrier, les vœux et sous-vœux, les réponses, la phase complémentaire, avec un compteur de vœux.</div></div><div class="portal-cta"><span>Ouvrir le guide 2027</span><span aria-hidden="true">→</span></div></a>
+<a class="subject-card portal-card" href="dossier.html" style="--subj:#FFC64F;"><div class="portal-top"><span class="portal-hex" title="Construire ton dossier"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></span><span class="portal-open">PROF 4.0 / ORIENTATION</span></div>
+<div class="portal-art"><svg aria-hidden="true" role="presentation" viewBox="0 0 320 170"><path class="floor" d="M18 146h284"/><rect class="mass" x="58" y="24" width="110" height="118" rx="4"/><path class="stroke" d="M76 50h72M76 68h72M76 86h56M76 104h64M76 122h40"/><path class="trace" d="M150 128l92-92 18 18-92 92-24 6z"/><circle class="halo" cx="252" cy="118" r="26"/><path class="stroke" d="M240 118l8 8 16-16"/><circle class="node" cx="242" cy="36" r="5"/></svg></div><div class="portal-copy"><span class="portal-tag">CANDIDATER</span><div class="subject-name">Construire ton dossier</div><div class="subject-desc">Questionnaire d’orientation, projet motivé, lettres, pitch et simulateur d’entretien.</div></div><div class="portal-cta"><span>Ouvrir les ateliers</span><span aria-hidden="true">→</span></div></a>
+<div class="subject-card portal-card soon" style="--subj:#FFC64F;" aria-disabled="true"><div class="portal-top"><span class="portal-hex" title="Les métiers"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><rect height="13" rx="2" width="18" x="3" y="7"></rect><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"></path><path d="M3 13h18"></path></svg></span><span class="portal-open">PROF 4.0 / ORIENTATION</span></div>
+<div class="portal-art"><svg aria-hidden="true" role="presentation" viewBox="0 0 320 170"><path class="floor" d="M18 146h284"/><rect class="mass" x="36" y="60" width="96" height="70" rx="6"/><path class="stroke" d="M64 60V48a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v12M36 90h96"/><circle class="halo" cx="208" cy="62" r="22"/><path class="mass" d="M172 132c0-26 16-40 36-40s36 14 36 40z"/><circle class="ghost" cx="270" cy="70" r="16"/><path class="ghost" d="M244 132c2-20 12-30 26-30s24 10 26 30z"/><circle class="node" cx="208" cy="62" r="5"/></svg></div><div class="portal-copy"><span class="portal-tag">BIENTÔT</span><div class="subject-name">Les métiers</div><div class="subject-desc">Huit secteurs expliqués sans filtre : le quotidien, les contraintes, les niveaux d’études.</div></div><div class="portal-cta"><span>Bientôt</span><span aria-hidden="true">…</span></div></div>
+<div class="subject-card portal-card soon" style="--subj:#FFC64F;" aria-disabled="true"><div class="portal-top"><span class="portal-hex" title="Témoignages"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"></path></svg></span><span class="portal-open">PROF 4.0 / ORIENTATION</span></div>
+<div class="portal-art"><svg aria-hidden="true" role="presentation" viewBox="0 0 320 170"><path class="floor" d="M18 146h284"/><path class="mass" d="M40 30h130a10 10 0 0 1 10 10v54a10 10 0 0 1-10 10H86l-28 22v-22H40a10 10 0 0 1-10-10V40a10 10 0 0 1 10-10z"/><path class="stroke" d="M56 56h96M56 76h70"/><path class="ghost" d="M290 60H196a10 10 0 0 0-10 10v44a10 10 0 0 0 10 10h58l24 18v-18h12a10 10 0 0 0 10-10V70a10 10 0 0 0-10-10z"/><path class="trace" d="M204 92h12l8-14 10 26 8-12h28"/></svg></div><div class="portal-copy"><span class="portal-tag">BIENTÔT</span><div class="subject-name">Témoignages</div><div class="subject-desc">Des anciens élèves de STMG racontent leur parcours après le bac.</div></div><div class="portal-cta"><span>Bientôt</span><span aria-hidden="true">…</span></div></div>
 </div>
-<div class="info-block">
-<div class="info-head">
-<div class="subject-icon" style="--subj:#FFC64F;margin-bottom:0;"><svg stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5h.01"></path></svg></div>
-<div>
-<div class="info-kicker">À lire en premier</div>
-<div class="info-title">Les infos essentielles</div>
-<p class="info-sub">5 infographies pour comprendre le bac STMG, les choix à faire et ce qui t’attend après. Clique sur une fiche pour l’ouvrir en PDF.</p>
-</div>
-</div>
-<div class="info-video">
-<a class="yt-cta" href="https://youtu.be/gNsxS0jGF3Y" rel="noopener" target="_blank">
-<span class="yt-cta-icon"><svg viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span>
-<span class="yt-cta-text">Voir la vidéo qui résume les 5 fiches</span>
-</a>
-<a class="yt-cta sp-cta" href="https://open.spotify.com/episode/4Xz6u5xuG8eOUhqFb7q3TS?si=Gbddq-uKQBiQ9mrm6nGFLQ" rel="noopener" target="_blank">
-<span class="yt-cta-icon"><svg style="fill:none;stroke:#04160a;stroke-width:2.4;" viewbox="0 0 24 24"><path d="M4 15v-3a8 8 0 0116 0v3"></path><rect height="6" rx="1.5" width="4" x="3" y="14"></rect><rect height="6" rx="1.5" width="4" x="17" y="14"></rect></svg></span>
-<span class="yt-cta-text">Écouter le podcast</span>
-</a>
-</div>
-<div class="info-list">
-<a class="info-row" href="ressources/orientation/parcours/orientation-01-choisir-sa-specialite-terminale.pdf" rel="noopener" target="_blank">
-<span class="info-row-num">01</span>
-<span class="info-row-ico"><svg stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 21v-7"></path><path d="M12 14L6 8M12 14l6-6"></path><path d="M3 5h6v3M21 5h-6v3"></path></svg></span>
-<span class="info-row-txt"><span class="info-row-title">Quelle spécialité choisir en Terminale ?</span><span class="info-row-desc">Les 4 enseignements spécifiques : Mercatique, GF, RH et SIG.</span></span>
-<span class="info-row-btn"><svg stroke-width="2" viewbox="0 0 24 24"><path d="M6 3h9l5 5v13H6z"></path><path d="M14 3v6h6"></path></svg>Ouvrir</span>
-</a>
-<a class="info-row" href="ressources/orientation/parcours/orientation-02-bac-stmg-epreuves-et-coefficients.pdf" rel="noopener" target="_blank">
-<span class="info-row-num">02</span>
-<span class="info-row-ico"><svg stroke-width="1.8" viewbox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5-10-5z"></path><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"></path></svg></span>
-<span class="info-row-txt"><span class="info-row-title">Le bac STMG : épreuves et coefficients</span><span class="info-row-desc">Contrôle continu, épreuves finales et Grand oral.</span></span>
-<span class="info-row-btn"><svg stroke-width="2" viewbox="0 0 24 24"><path d="M6 3h9l5 5v13H6z"></path><path d="M14 3v6h6"></path></svg>Ouvrir</span>
-</a>
-<a class="info-row" href="ressources/orientation/parcours/orientation-03-parcoursup.pdf" rel="noopener" target="_blank">
-<span class="info-row-num">03</span>
-<span class="info-row-ico"><svg stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="1" width="18" x="3" y="4"></rect><path d="M2 20h20M9 10l2 2 4-4"></path></svg></span>
-<span class="info-row-txt"><span class="info-row-title">Parcoursup, mode d’emploi</span><span class="info-row-desc">Les étapes, le calendrier et les points de vigilance.</span></span>
-<span class="info-row-btn"><svg stroke-width="2" viewbox="0 0 24 24"><path d="M6 3h9l5 5v13H6z"></path><path d="M14 3v6h6"></path></svg>Ouvrir</span>
-</a>
-<a class="info-row" href="ressources/orientation/parcours/orientation-04-grandes-filieres-du-superieur.pdf" rel="noopener" target="_blank">
-<span class="info-row-num">04</span>
-<span class="info-row-ico"><svg stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 3v18"></path><path d="M5 6h11l3 3-3 3H5zM19 13H9l-3 3 3 3h10z"></path></svg></span>
-<span class="info-row-txt"><span class="info-row-title">Les grandes filières du supérieur</span><span class="info-row-desc">BTS, BUT, licence, prépa… le panorama des formations.</span></span>
-<span class="info-row-btn"><svg stroke-width="2" viewbox="0 0 24 24"><path d="M6 3h9l5 5v13H6z"></path><path d="M14 3v6h6"></path></svg>Ouvrir</span>
-</a>
-<a class="info-row" href="ressources/orientation/parcours/orientation-05-poursuites-etudes-apres-bac-stmg.pdf" rel="noopener" target="_blank">
-<span class="info-row-num">05</span>
-<span class="info-row-ico"><svg stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 20l6-6 4 4 6-10"></path><path d="M15 8h5v5"></path></svg></span>
-<span class="info-row-txt"><span class="info-row-title">Poursuites d’études après un bac STMG</span><span class="info-row-desc">Les formations cohérentes selon ta spécialité et tes débouchés.</span></span>
-<span class="info-row-btn"><svg stroke-width="2" viewbox="0 0 24 24"><path d="M6 3h9l5 5v13H6z"></path><path d="M14 3v6h6"></path></svg>Ouvrir</span>
-</a>
-</div>
-</div>
-<div class="info-block fil-block">
-<div class="info-head">
-<div class="subject-icon" style="--subj:#FFC64F;margin-bottom:0;"><svg stroke-width="2" viewbox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5-10-5z"></path><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"></path></svg></div>
-<div>
-<div class="info-kicker">Après le bac</div>
-<div class="info-title">Les formations après STMG</div>
-<p class="info-sub">BTS, BUT, licence, prépa ou école : découvre chaque voie et ouvre sa fiche pour tout savoir.</p>
-</div>
-</div>
-<div class="fil-grid">
-<div class="fil-card">
-<div class="fil-top">
-<div class="fil-num-wrap"><svg viewbox="0 0 44 44"><polygon fill="none" points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" stroke="#FFC64F" stroke-width="1.5"></polygon></svg><span>01</span></div>
-<div><div class="fil-name">BTS</div><div class="fil-full">Brevet de technicien supérieur</div></div>
-</div>
-<p class="fil-desc">Une formation courte, professionnalisante et concrète, en lycée ou en alternance.</p>
-<div class="fil-meta"><span class="fil-chip">⏱ 2 ans</span><span class="fil-chip">Bac +2</span></div>
-<div class="fil-links"><a class="fil-btn" href="ressources/orientation/filieres/filiere-01-bts.pdf" rel="noopener" target="_blank"><span class="fil-dot"></span>Fiche</a><a class="fil-btn" href="https://youtu.be/_dpeBoVmZ1c" rel="noopener" target="_blank"><span class="fil-dot fil-dot-video"></span>Vidéo</a></div>
-<div class="fil-corner"></div>
-</div>
-<div class="fil-card">
-<div class="fil-top">
-<div class="fil-num-wrap"><svg viewbox="0 0 44 44"><polygon fill="none" points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" stroke="#FFC64F" stroke-width="1.5"></polygon></svg><span>02</span></div>
-<div><div class="fil-name">BUT</div><div class="fil-full">Bachelor universitaire de technologie</div></div>
-</div>
-<p class="fil-desc">Un équilibre entre théorie et pratique, en IUT, avec stages et projets.</p>
-<div class="fil-meta"><span class="fil-chip">⏱ 3 ans</span><span class="fil-chip">Bac +3</span></div>
-<div class="fil-links"><a class="fil-btn" href="ressources/orientation/filieres/filiere-02-but.pdf" rel="noopener" target="_blank"><span class="fil-dot"></span>Fiche</a><a class="fil-btn" href="https://youtu.be/N2PlsznN_Sw" rel="noopener" target="_blank"><span class="fil-dot fil-dot-video"></span>Vidéo</a></div>
-<div class="fil-corner"></div>
-</div>
-<div class="fil-card">
-<div class="fil-top">
-<div class="fil-num-wrap"><svg viewbox="0 0 44 44"><polygon fill="none" points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" stroke="#FFC64F" stroke-width="1.5"></polygon></svg><span>03</span></div>
-<div><div class="fil-name">Licence</div><div class="fil-full">La formation universitaire</div></div>
-</div>
-<p class="fil-desc">Des savoirs approfondis à l’université, avec une large part d’autonomie.</p>
-<div class="fil-meta"><span class="fil-chip">⏱ 3 ans</span><span class="fil-chip">Bac +3</span></div>
-<div class="fil-links"><a class="fil-btn" href="ressources/orientation/filieres/filiere-03-licence.pdf" rel="noopener" target="_blank"><span class="fil-dot"></span>Fiche</a><a class="fil-btn" href="https://youtu.be/107A9uAMYgc" rel="noopener" target="_blank"><span class="fil-dot fil-dot-video"></span>Vidéo</a></div>
-<div class="fil-corner"></div>
-</div>
-<div class="fil-card">
-<div class="fil-top">
-<div class="fil-num-wrap"><svg viewbox="0 0 44 44"><polygon fill="none" points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" stroke="#FFC64F" stroke-width="1.5"></polygon></svg><span>04</span></div>
-<div><div class="fil-name">Prépa ECT</div><div class="fil-full">Classe préparatoire technologique</div></div>
-</div>
-<p class="fil-desc">Une voie d’excellence pour préparer les concours des grandes écoles de commerce.</p>
-<div class="fil-meta"><span class="fil-chip">⏱ 2 ans</span><span class="fil-chip">Concours</span></div>
-<div class="fil-links"><a class="fil-btn" href="ressources/orientation/filieres/filiere-05-prepa-ect.pdf" rel="noopener" target="_blank"><span class="fil-dot"></span>Fiche</a><a class="fil-btn" href="https://youtu.be/B9EVPIU2wVI" rel="noopener" target="_blank"><span class="fil-dot fil-dot-video"></span>Vidéo</a></div>
-<div class="fil-corner"></div>
-</div>
-<div class="fil-card">
-<div class="fil-top">
-<div class="fil-num-wrap"><svg viewbox="0 0 44 44"><polygon fill="none" points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" stroke="#FFC64F" stroke-width="1.5"></polygon></svg><span>05</span></div>
-<div><div class="fil-name">École spécialisée</div><div class="fil-full">Une formation ciblée</div></div>
-</div>
-<p class="fil-desc">Pour se spécialiser dans un domaine précis : communication, numérique, tourisme…</p>
-<div class="fil-meta"><span class="fil-chip">⏱ Variable</span><span class="fil-chip">Selon l’école</span></div>
-<a class="fil-btn" href="ressources/orientation/filieres/filiere-04-ecole-specialisee.pdf" rel="noopener" target="_blank"><span class="fil-dot"></span>Fiche</a>
-<div class="fil-corner"></div>
-</div>
-</div>
-</div>
-<div class="subject-grid orient-grid" style="text-align:left;max-width:1000px;margin:0 auto;">
-<a class="subject-card" href="parcoursup.html" style="--subj:#FFC64F;">
-<div class="subject-icon"><svg stroke-width="2" viewbox="0 0 24 24"><path d="M4 5h16v14H4z"></path><path d="M4 9h16M8 3v4M16 3v4"></path><path d="M8 13h3M8 16h6"></path></svg></div>
-<div class="subject-name">Parcoursup</div>
-<div class="subject-desc">Le calendrier, les étapes et le fonctionnement des vœux.</div>
-<span class="status-ready" style="display:inline-block;margin-top:16px;">Ouvrir le guide 2027 →</span>
-</a>
-<div class="subject-card" style="--subj:#FFC64F;">
-<div class="subject-icon"><svg stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="18" x="3" y="7"></rect><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"></path><path d="M3 13h18"></path></svg></div>
-<div class="subject-name">Les métiers</div>
-<div class="subject-desc">Découvrir les métiers vers lesquels mènent ces formations.</div>
-<span class="status-empty" style="display:inline-block;margin-top:16px;">Bientôt</span>
-</div>
-<div class="subject-card" style="--subj:#FFC64F;">
-<div class="subject-icon"><svg stroke-width="2" viewbox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></div>
-<div class="subject-name">Construire ton dossier</div>
-<div class="subject-desc">Conseils pour présenter ton projet et mettre en valeur ton parcours.</div>
-<span class="status-empty" style="display:inline-block;margin-top:16px;">Bientôt</span>
-</div>
-</div>
-<div class="back-row"><a class="btn btn-ghost" href="index.html">← Retour à l'accueil</a></div>
+<div class="back-row"><a class="btn btn-ghost" href="index.html">← Retour à l’accueil</a></div>
 </section>
 <footer>
 <div class="foot-brand">PROF 4.0</div>
