@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM – STMG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,800;1,600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rapide, ludique, encourageant — une interrogation éclair que l'on refait à volonté.
+   IDEA: la carte-question qu'on retourne : on répond, on voit tout de suite pourquoi.
+   COLOUR and TYPE: or (couleur QCM du site Prof 4.0) sur encre bleu nuit ; Fira Sans, Caveat pour les annotations. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f2e7,#0d1222);--paper:light-dark(#ffffff,#141b31);--ink:light-dark(#1b2238,#e9edf7);
+--soft:light-dark(#5e6680,#9ba6c4);--line:light-dark(#e4dcc6,#28324f);--gold:light-dark(#8a6400,#ffc64f);--goldbg:light-dark(#fff4d6,#33290c);
+--band:#5c4300;--ok:light-dark(#127a52,#5fd6a4);--okbg:light-dark(#e6f6ef,#0f2e22);--red:light-dark(#c4182f,#ff6b7f);--redbg:light-dark(#fdecef,#3a1520);
+--chip:light-dark(#f3ecd8,#232c47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:linear-gradient(0deg,var(--band),var(--band));color:#fff;padding:clamp(22px,4vw,44px) max(5vw,16px) clamp(56px,7vw,84px)}
+.hwrap{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between}
+header small{display:block;opacity:.85;font-size:15px;margin-bottom:6px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:0;font-weight:800;text-wrap:balance}
+h1 .g{color:#ffc64f}
+.sitelink{color:#fff;text-decoration:none;font-weight:600;border:2px solid rgba(255,255,255,.5);border-radius:12px;padding:9px 16px;font-size:15px}
+.sitelink:hover{border-color:#ffc64f;color:#ffc64f}
+main{max-width:900px;margin:-44px auto 0;padding:0 max(3vw,12px) 100px}
+.sheet{background:var(--paper);border-radius:18px;box-shadow:0 10px 30px rgba(20,33,61,.12);padding:clamp(18px,4vw,36px);margin-bottom:20px}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:18px 0 8px}
+button{font:inherit;cursor:pointer;border-radius:12px;min-height:44px;padding:10px 18px;border:2px solid transparent}
+button:focus-visible,input:focus-visible{outline:3px solid #ffc64f;outline-offset:2px}
+.primary{background:#ffc64f;color:#2b1f00;font-weight:800;border-color:#e0a82e}
+.primary:hover{filter:brightness(1.06)}
+.ghost{background:var(--chip);color:var(--ink);font-weight:600}
+.hidden{display:none!important}
+.hint{color:var(--soft);font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.seg button{background:var(--chip);color:var(--ink);font-weight:600;min-height:40px;padding:8px 14px}
+.seg button[aria-pressed=true]{background:#ffc64f;color:#2b1f00;border-color:#e0a82e}
+.theme{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.theme>label{font-weight:700;display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.chap{display:flex;gap:10px;align-items:flex-start;padding:6px 0 6px 28px;cursor:pointer}
+.chap span.t{flex:1}
+.chap .st{font-size:13px;color:var(--soft);white-space:nowrap}
+.chap .st.good{color:var(--ok)}.chap .st.bad{color:var(--red)}
+input[type=checkbox]{width:20px;height:20px;accent-color:#d99a00;margin-top:3px;flex:none}
+.startbar{position:sticky;bottom:0;background:var(--paper);border-top:2px solid var(--line);margin:16px calc(-1*clamp(18px,4vw,36px)) calc(-1*clamp(18px,4vw,36px));padding:14px clamp(18px,4vw,36px);border-radius:0 0 18px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.prog{height:8px;background:var(--chip);border-radius:99px;overflow:hidden;margin:4px 0 14px}.prog i{display:block;height:100%;background:#ffc64f;transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--soft);font-size:15px;font-weight:600}
+.qtext{font-size:20px;font-weight:600;margin:6px 0 16px;text-wrap:pretty}
+.chiplab{display:inline-block;font-size:13px;font-weight:700;color:var(--gold);background:var(--goldbg);border-radius:8px;padding:2px 10px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--paper);color:var(--ink);border:2px solid var(--line);font-weight:500;display:flex;gap:12px;align-items:flex-start;padding:12px 14px}
+.opt:hover:not([disabled]){border-color:#e0a82e;background:var(--goldbg)}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .l{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--redbg)}.opt.wrong .l{background:var(--red);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;border-radius:12px;padding:12px 16px;font-size:16px}
+.fb.ok{background:var(--okbg)}.fb.ko{background:var(--redbg)}
+.fb b{font-family:Caveat,cursive;font-size:26px;line-height:1;display:block;margin-bottom:2px}
+.fb.ok b{color:var(--ok)}.fb.ko b{color:var(--red)}
+.next{margin-top:16px;display:flex;justify-content:flex-end}
+.score{font-family:Caveat,cursive;font-size:64px;line-height:1;color:var(--gold)}
+.err{border-left:4px solid var(--red);padding:8px 14px;margin:12px 0;background:var(--redbg);border-radius:0 10px 10px 0}
+.err p{margin:4px 0}
+.bd{display:grid;gap:6px;margin:8px 0}
+.bd div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:4px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:600px){.qtext{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div><small id="kicker">Prof 4.0 · STMG</small><h1 id="title">QCM <span class="g">corrigés</span></h1></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a class="sitelink" href="../index.html">← Site Prof 4.0</a>
+    <a class="sitelink" href="qcm.html" id="homeLink">Mode révision</a>
+  </div>
+</div></header>
+<main>
+  <section id="home" class="sheet">
+    <h2>Révisions : composez votre QCM</h2>
+    <p class="hint" style="margin-top:0">Choisissez une ou plusieurs parties du programme : les questions sont tirées au hasard à chaque lancement, et l'ordre des réponses est mélangé. Vos résultats par chapitre sont enregistrés dans ce navigateur.</p>
+    <h3>Niveau</h3><div class="seg" id="lvSeg"></div>
+    <h3>Matière</h3><div class="seg" id="mSeg"></div>
+    <div id="chapList"></div>
+    <div class="startbar">
+      <div><b>Nombre de questions</b><div class="seg" id="nSeg" style="margin:6px 0 0"></div></div>
+      <div style="text-align:right"><div class="hint" id="pool"></div><button class="primary" id="startBtn">Lancer le QCM</button></div>
+    </div>
+  </section>
+  <section id="quiz" class="sheet hidden">
+    <div class="meta"><span id="qnum"></span><span id="qscore"></span></div>
+    <div class="prog"><i id="bar"></i></div>
+    <span class="chiplab" id="qchap"></span>
+    <div class="qtext" id="qtext"></div>
+    <div class="opts" id="opts"></div>
+    <div id="fb"></div>
+    <div class="next"><button class="primary hidden" id="nextBtn">Question suivante</button></div>
+  </section>
+  <section id="result" class="sheet hidden"></section>
+</main>
+<script src="data/qcm_droit1.js"></script>
+<script src="data/qcm_droitT.js"></script>
+<script src="data/qcm_eco1.js"></script>
+<script src="data/qcm_ecoT.js"></script>
+<script src="data/qcm_mgt1.js"></script>
+<script src="data/qcm_sdgn1.js"></script>
+<script src="data/qcm_msgnT.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const MAT={droit:"Droit",eco:"Économie",mgt:"Management",sdgn:"Sciences de gestion et numérique",msgn:"MSGN"};
+const CH=(window.QCMB||[]);
+const key=c=>c.m+"|"+c.id;
+const byKey={};CH.forEach(c=>byKey[key(c)]=c);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let sel={lv:"T",m:"eco",n:10},picked=new Set(),run=null;
+
+/* ---------- accueil / mode révision ---------- */
+function mats(lv){return [...new Set(CH.filter(c=>c.lv===lv).map(c=>c.m))]}
+function stat(k){const s=store.get("qcm:stat",{})[k];return s?Math.round(100*s.ok/s.n):null}
+function renderHome(){
+  $("home").classList.remove("hidden");$("quiz").classList.add("hidden");$("result").classList.add("hidden");
+  $("title").innerHTML='QCM <span class="g">corrigés</span>';$("kicker").textContent="Prof 4.0 · STMG · Mode révision";
+  $("lvSeg").innerHTML=[["1","Première"],["T","Terminale"]].map(([v,t])=>`<button aria-pressed="${sel.lv===v}" data-v="${v}">${t}</button>`).join("");
+  $("lvSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.lv=b.dataset.v;const ms=mats(sel.lv);if(!ms.includes(sel.m))sel.m=ms[0];picked.clear();renderHome()});
+  const ms=mats(sel.lv);if(!ms.includes(sel.m))sel.m=ms[0];
+  $("mSeg").innerHTML=ms.map(m=>`<button aria-pressed="${sel.m===m}" data-v="${m}">${MAT[m]}</button>`).join("");
+  $("mSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.m=b.dataset.v;picked.clear();renderHome()});
+  const list=CH.filter(c=>c.lv===sel.lv&&c.m===sel.m);const themes=[...new Set(list.map(c=>c.thT))];
+  $("chapList").innerHTML=`<h3>Chapitres <button class="ghost" id="allBtn" style="min-height:34px;padding:4px 12px;font-size:14px;margin-left:8px">Tout sélectionner</button></h3>`+themes.map((t,ti)=>{const cs=list.filter(c=>c.thT===t);
+    return `<div class="theme"><label><input type="checkbox" data-th="${ti}" ${cs.every(c=>picked.has(key(c)))?"checked":""}><span>${esc(t)}</span></label>${cs.map(c=>{const s=stat(key(c));
+      return `<label class="chap"><input type="checkbox" data-k="${key(c)}" ${picked.has(key(c))?"checked":""}><span class="t">${esc(c.t)}</span><span class="st ${s===null?"":s>=70?"good":s<50?"bad":""}">${s===null?c.q.length+" questions":"réussite "+s+" %"}</span></label>`}).join("")}</div>`}).join("");
+  $("chapList").querySelectorAll("input[data-k]").forEach(i=>i.onchange=()=>{i.checked?picked.add(i.dataset.k):picked.delete(i.dataset.k);renderHome()});
+  $("chapList").querySelectorAll("input[data-th]").forEach(i=>i.onchange=()=>{const cs=list.filter(c=>c.thT===themes[+i.dataset.th]);cs.forEach(c=>i.checked?picked.add(key(c)):picked.delete(key(c)));renderHome()});
+  $("allBtn").onclick=()=>{const all=list.every(c=>picked.has(key(c)));list.forEach(c=>all?picked.delete(key(c)):picked.add(key(c)));renderHome()};
+  $("nSeg").innerHTML=[10,20,30,40].map(n=>`<button aria-pressed="${sel.n===n}" data-v="${n}">${n}</button>`).join("");
+  $("nSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.n=+b.dataset.v;renderHome()});
+  const pool=[...picked].reduce((s,k)=>s+(byKey[k]?byKey[k].q.length:0),0);
+  $("pool").textContent=picked.size?`${picked.size} chapitre${picked.size>1?"s":""} · ${pool} questions disponibles`:"Cochez au moins un chapitre";
+  $("startBtn").disabled=!picked.size;$("startBtn").style.opacity=picked.size?1:.5;
+  $("startBtn").onclick=()=>{if(picked.size)start([...picked],sel.n,"Révisions")};
+}
+
+/* ---------- tirage ---------- */
+function draw(keys,n){
+  const cs=keys.map(k=>byKey[k]).filter(Boolean);let items=[];
+  // répartition équilibrée entre chapitres
+  const per=cs.map(c=>shuffle(c.q.map((q,i)=>({c,i}))));let added=true;
+  while(items.length<n&&added){added=false;for(const p of per){if(items.length>=n)break;if(p.length){items.push(p.shift());added=true}}}
+  return shuffle(items).map(({c,i})=>{const q=c.q[i];const opts=shuffle([0,1,2,3].filter(j=>q[1+j]!==undefined));return {c,i,q,opts,ans:null}});
+}
+function start(keys,n,label,fixed){
+  const items=fixed||draw(keys,n);
+  run={keys,label,items,pos:0,ok:0,n:items.length};
+  $("home").classList.add("hidden");$("result").classList.add("hidden");$("quiz").classList.remove("hidden");
+  const one=keys.length===1&&byKey[keys[0]];
+  $("title").innerHTML=one?esc(one.t):'QCM <span class="g">'+esc(label)+'</span>';
+  $("kicker").textContent="Prof 4.0 · QCM · "+(one?MAT[one.m]+" "+(one.lv==="1"?"Première":"Terminale"):(keys.length+" chapitres"));
+  show();window.scrollTo(0,0);
+}
+function show(){
+  const it=run.items[run.pos];$("qnum").textContent=`Question ${run.pos+1} / ${run.n}`;$("qscore").textContent=`Score : ${run.ok}`;
+  $("bar").style.width=(100*run.pos/run.n)+"%";$("qchap").textContent=it.c.t;$("qtext").textContent=it.q[0];
+  $("opts").innerHTML=it.opts.map((j,k)=>`<button class="opt" data-j="${j}"><span class="l">${"ABCD"[k]}</span><span>${esc(it.q[1+j])}</span></button>`).join("");
+  $("fb").innerHTML="";$("nextBtn").classList.add("hidden");
+  $("opts").querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.j));
+}
+function answer(j){
+  const it=run.items[run.pos];if(it.ans!==null)return;it.ans=j;const good=j===0;if(good)run.ok++;
+  $("opts").querySelectorAll(".opt").forEach(b=>{b.disabled=true;const v=+b.dataset.j;if(v===0)b.classList.add("right");else if(v===j)b.classList.add("wrong")});
+  $("fb").innerHTML=`<div class="fb ${good?"ok":"ko"}"><b>${good?"Bonne réponse !":"Pas tout à fait…"}</b>${good?"":"La bonne réponse était : <strong>"+esc(it.q[1])+"</strong>. "}${esc(it.q[5]||"")}</div>`;
+  const st=store.get("qcm:stat",{}),k=key(it.c);st[k]=st[k]||{n:0,ok:0};st[k].n++;if(good)st[k].ok++;store.set("qcm:stat",st);
+  $("qscore").textContent=`Score : ${run.ok}`;$("nextBtn").textContent=run.pos+1<run.n?"Question suivante":"Voir mon résultat";$("nextBtn").classList.remove("hidden");$("nextBtn").focus();
+}
+$("nextBtn").onclick=()=>{run.pos++;if(run.pos<run.n)show();else result()};
+function result(){
+  $("quiz").classList.add("hidden");const r=$("result");r.classList.remove("hidden");
+  const errs=run.items.filter(it=>it.ans!==0),note=Math.round(20*run.ok/run.n*10)/10;
+  const msg=note>=16?"Excellent travail !":note>=12?"C'est solide, continuez !":note>=8?"Encore un effort : revoyez vos erreurs.":"Reprenez la fiche du chapitre, puis réessayez.";
+  const chs=[...new Set(run.items.map(it=>key(it.c)))];
+  const bd=chs.length>1?`<h3>Résultat par chapitre</h3><div class="bd">${chs.map(k=>{const its=run.items.filter(it=>key(it.c)===k),ok=its.filter(it=>it.ans===0).length;return `<div><span>${esc(byKey[k].t)}</span><b style="color:${ok/its.length>=.7?"var(--ok)":ok/its.length<.5?"var(--red)":"inherit"}">${ok} / ${its.length}</b></div>`}).join("")}</div>`:"";
+  r.innerHTML=`<h2>Résultat</h2><div class="score">${run.ok} / ${run.n}</div><p style="margin:4px 0 0"><b>Soit ${String(note).replace(".",",")} / 20.</b> ${msg}</p>${bd}
+   ${errs.length?`<h3>Vos erreurs à retenir</h3>${errs.map(it=>`<div class="err"><p><b>${esc(it.q[0])}</b></p><p>Votre réponse : ${esc(it.q[1+it.ans])}</p><p>Bonne réponse : <b>${esc(it.q[1])}</b></p><p class="hint">${esc(it.q[5]||"")}</p></div>`).join("")}`:"<p>Aucune erreur : bravo !</p>"}
+   <div class="actions">${errs.length?'<button class="primary" id="redoErr">Refaire uniquement mes erreurs</button>':""}<button class="${errs.length?"ghost":"primary"}" id="again">Nouveau tirage</button><button class="ghost" id="toHome">Choisir d'autres chapitres</button></div>`;
+  window.scrollTo(0,0);
+  if(errs.length)$("redoErr").onclick=()=>start(run.keys,0,"Mes erreurs",shuffle(errs.map(it=>({c:it.c,i:it.i,q:it.q,opts:shuffle(it.opts),ans:null}))));
+  $("again").onclick=()=>start(run.keys,run.items.length>=10?Math.max(10,run.n):10,run.label);
+  $("toHome").onclick=()=>{location.hash="";renderHome()};
+}
+
+/* ---------- liens directs depuis les fiches chapitres : #droit-5-1, #msgn-t1-4, #eco-3, plusieurs séparés par des virgules ---------- */
+function fromHash(){
+  const h=decodeURIComponent(location.hash.slice(1));if(!h)return renderHome();
+  const keys=[];for(const part of h.split(",")){const m=part.match(/^(droit|eco|msgn)-([a-z]?\d+)(?:-(\d+))?$/);if(!m)continue;
+    let mat=m[1],th=m[2],sub=m[3];
+    const cands=CH.filter(c=>(mat==="msgn"?["mgt","sdgn","msgn"].includes(c.m):c.m===mat)&&c.th===th&&(!sub||c.id===th+"."+sub));
+    cands.forEach(c=>keys.push(key(c)))}
+  if(!keys.length)return renderHome();
+  const c=byKey[keys[0]];sel.lv=c.lv;sel.m=c.m;start(keys,10,keys.length>1?"sur "+keys.length+" chapitres":"");
+}
+window.addEventListener("hashchange",fromHash);fromHash();
+</script>
+</body>
+</html>
